@@ -12,8 +12,8 @@ const PageContent = memo(() => {
   return (
     <>
       <div className="absolute top-4 left-4 z-20">
-        <h1 className="font-headline text-lg text-primary">
-          𝕍𝕆𝕃ℝ𝕀𝕏
+        <h1 className="font-headline text-sm bg-gradient-to-br from-primary to-primary/30 text-transparent bg-clip-text">
+          <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
         </h1>
       </div>
 
@@ -27,7 +27,7 @@ const PageContent = memo(() => {
                 Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p className="font-headline text-lg md:text-2xl text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
-                - aka 𝕍𝕆𝕃ℝ𝕀𝕏
+                - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
             <p className="font-headline text-base md:text-lg text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 Design. Code. Animate. Repeat.
@@ -59,7 +59,9 @@ PageContent.displayName = 'PageContent';
 const PageLayout = ({ children }: { children: React.ReactNode }) => (
   <main>
     <div className="relative w-screen h-screen overflow-hidden bg-black">
-      {children}
+      <Suspense fallback={null}>
+        {children}
+      </Suspense>
     </div>
   </main>
 );
@@ -67,9 +69,7 @@ const PageLayout = ({ children }: { children: React.ReactNode }) => (
 export default function Home() {
   return (
     <PageLayout>
-      <Suspense fallback={null}>
-        <PageContent />
-      </Suspense>
+      <PageContent />
     </PageLayout>
   );
 }
