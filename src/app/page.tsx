@@ -60,7 +60,14 @@ const PageContent = memo(() => {
           </p>
           <p className="text-sm md:text-base text-foreground/60 max-w-sm">
             I’m{' '}
-            <span className="bg-primary/30 px-1 -mx-1 rounded">
+            <span
+              className="px-1 -mx-1 rounded"
+              style={{
+                background: 'hsla(var(--primary), 0.4)',
+                boxDecorationBreak: 'clone',
+                WebkitBoxDecorationBreak: 'clone',
+              }}
+            >
               passionate
             </span>{' '}
             about creating interactive web experiences that blend design,
@@ -82,7 +89,7 @@ const PageContent = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-12 right-12 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
+      <div className="absolute bottom-8 right-12 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
