@@ -40,19 +40,19 @@ const PageContent = memo(() => {
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
         <div className="max-w-xs md:max-w-md space-y-4 text-left">
           <h2
-            className="font-headline text-5xl md:text-7xl font-bold text-foreground"
+            className="font-headline text-6xl md:text-8xl font-bold"
             style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}
           >
             Hey, I'm <span className="text-primary">Naeel</span>
           </h2>
           <p
-            className="font-headline text-3xl md:text-5xl text-white"
+            className="font-headline text-4xl md:text-6xl text-white"
             style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
           >
             - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
           </p>
           <p
-            className="font-headline text-2xl md:text-4xl text-foreground/70"
+            className="font-headline text-3xl md:text-5xl text-foreground/70"
             style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
           >
             Design. Code. Animate. Repeat.
@@ -81,14 +81,13 @@ const PageContent = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-4 z-20">
+      <div className="absolute bottom-0 right-0 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                variant="ghost"
-                size="icon"
-                className="text-foreground/60 hover:text-foreground hover:bg-transparent transition-transform duration-200 hover:scale-110"
+                variant="link"
+                className="text-foreground/60 hover:text-foreground transition-transform duration-200 hover:scale-105"
                 asChild
               >
                 <Link
@@ -97,6 +96,7 @@ const PageContent = memo(() => {
                   aria-label="Follow me on Instagram"
                 >
                   <Instagram className="h-5 w-5" />
+                  <span>Follow me</span>
                 </Link>
               </Button>
             </TooltipTrigger>
