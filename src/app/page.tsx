@@ -81,7 +81,7 @@ const PageContent = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-0 right-0 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
+      <div className="absolute bottom-1 right-1 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
