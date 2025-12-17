@@ -47,19 +47,19 @@ const PageContent = memo(() => {
         <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
           <div className="max-w-xs md:max-w-md space-y-2 text-left">
             <h2
-              className="font-headline text-4xl md:text-5xl font-bold"
+              className="font-headline text-xl md:text-2xl font-bold"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}
             >
               Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p
-              className="font-headline text-xl md:text-2xl text-white"
+              className="font-headline text-lg md:text-xl text-white"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
             <p
-              className="font-headline text-md md:text-lg text-foreground/70"
+              className="font-headline text-sm md:text-base text-foreground/70"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               Design. Code. Animate. Repeat.
@@ -95,7 +95,7 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-10 right-10 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
+        <div className="absolute bottom-16 right-16 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -191,7 +191,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
               src="https://i.postimg.cc/sDWKXqgR/Gemini-Generated-Image-xs4dcbxs4dcbxs4d.png"
               alt="Avatar"
               data-ai-hint="futuristic avatar"
-              className="w-full h-full object-cover rounded-full p-2 border-2 border-primary/50"
+              className="w-full h-full object-cover rounded-full"
             />
           </div>
           <div className="absolute -top-10 -left-10 w-24 h-24 bg-accent/10 rounded-full filter blur-xl animate-[float_5s_ease-in-out_infinite]" />
