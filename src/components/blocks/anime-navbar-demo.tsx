@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Home, FileText, CreditCard, Info } from 'lucide-react';
 import { AnimeNavBar } from '@/components/ui/anime-navbar';
+import ElectricBorder from '../ui/electric-border';
 
 const items = [
   {
@@ -33,8 +34,16 @@ const items = [
 
 export function AnimeNavBarDemo() {
   return (
-    <div className="w-full flex justify-center p-4">
+    <ElectricBorder
+      color="#6F42C1"
+      chaos={1}
+      speed={1}
+      thickness={1}
+      style={{
+        borderRadius: '9999px',
+      }}
+    >
       <AnimeNavBar items={items} defaultActive="Home" />
-    </div>
+    </ElectricBorder>
   );
 }

@@ -11,7 +11,9 @@ export default function Home() {
   return (
     <main>
       <div className="relative w-screen h-screen overflow-hidden bg-background">
-        <AnimeNavBarDemo />
+        <div className="absolute top-0 left-0 right-0 z-20 flex justify-center p-4">
+          <AnimeNavBarDemo />
+        </div>
         <InteractiveRobotSpline
           scene={ROBOT_SCENE_URL}
           className="absolute inset-0 z-0"
