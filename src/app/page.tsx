@@ -1,10 +1,47 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown } from 'lucide-react';
 
+const AmbientParticles = () => {
+  const [particles, setParticles] = useState<any[]>([]);
+
+  useEffect(() => {
+    const newParticles = Array.from({ length: 50 }).map(() => ({
+      size: `${Math.random() * 3 + 1}px`,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      duration: `${Math.random() * 20 + 10}s`,
+      delay: `-${Math.random() * 30}s`,
+    }));
+    setParticles(newParticles);
+  }, []);
+
+  if (!particles.length) {
+    return null;
+  }
+
+  return (
+    <div className="absolute inset-0 z-0 pointer-events-none">
+      {particles.map((p, i) => (
+        <div
+          key={i}
+          className="absolute bg-primary/20 rounded-full"
+          style={{
+            width: p.size,
+            height: p.size,
+            left: p.left,
+            top: p.top,
+            animation: `float ${p.duration} ease-in-out infinite`,
+            animationDelay: p.delay,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
 
 export default function Home() {
   const ROBOT_SCENE_URL =
@@ -12,13 +49,14 @@ export default function Home() {
 
   return (
     <main>
-      <div className="relative w-screen h-screen overflow-hidden bg-background">
+      <div className="relative w-screen h-screen overflow-hidden bg-black">
+        <AmbientParticles />
         <div className="absolute top-4 left-4 z-20">
-            <h1 className="group font-headline text-2xl md:text-3xl font-extrabold tracking-tighter relative">
+            <h1 className="group font-headline text-lg md:text-xl font-extrabold tracking-tighter relative">
               <span className="bg-gradient-to-r from-primary via-primary/70 to-background bg-clip-text text-transparent">
                 𝕍𝕆𝕃ℝ𝕀𝕏
               </span>
-              <span className="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
+              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
               <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 -z-10"></div>
             </h1>
         </div>

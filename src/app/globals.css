@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 226 27% 9%; /* #121214 */
+    --background: 0 0% 0%; /* #000000 */
     --foreground: 0 0% 98%;
     --card: 226 43% 13%; /* #0E1B31 */
     --card-foreground: 0 0% 98%;
@@ -43,7 +43,7 @@ body {
     --sidebar-ring: 258 51% 51%;
   }
   .dark {
-    --background: 226 27% 9%; /* #121214 */
+    --background: 0 0% 0%; /* #000000 */
     --foreground: 0 0% 98%;
     --card: 226 43% 13%; /* #0E1B31 */
     --card-foreground: 0 0% 98%;
@@ -84,5 +84,17 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }
