@@ -51,17 +51,24 @@ const PageContent = memo(() => {
   return (
     <>
       <div className="absolute top-4 left-4 z-20">
-        <h1 className="group font-headline text-lg md:text-xl font-extrabold tracking-tighter relative">
-          <span className="text-primary">
-            𝕍𝕆𝕃ℝ𝕀𝕏
-          </span>
-          <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 -z-10"></div>
+        <h1 className="group font-headline text-lg md:text-xl font-extrabold tracking-tighter relative text-primary">
+          𝕍𝕆𝕃ℝ𝕀𝕏
         </h1>
       </div>
 
       <div className="absolute top-0 left-0 right-0 z-20 flex justify-center p-4">
         <AnimeNavBarDemo />
+      </div>
+
+      <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
+        <div className="max-w-xs md:max-w-md space-y-2 text-left">
+            <h2 className="font-headline text-2xl md:text-4xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
+                Hey, I’m Naeel — aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>.
+            </h2>
+            <p className="font-headline text-lg md:text-2xl text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+                Design. Code. Animate. Repeat.
+            </p>
+        </div>
       </div>
       
       <InteractiveRobotSpline
@@ -91,6 +98,8 @@ export default function Home() {
       <div className="relative w-screen h-screen overflow-hidden bg-black">
         <Suspense fallback={null}>
           <AmbientParticles />
+        </Suspense>
+        <Suspense fallback={null}>
           <PageContent />
         </Suspense>
       </div>
