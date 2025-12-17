@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { Suspense, memo } from 'react';
@@ -81,7 +82,7 @@ const PageContent = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-4 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
+      <div className="absolute bottom-16 right-12 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
