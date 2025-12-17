@@ -188,7 +188,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent rounded-full" />
             <img
-              src="https://i.postimg.cc/sDWKXqgR/Gemini-Generated-Image-xs4dcbxs4dcbxs4d.png"
+              src="https://i.postimg.cc/BnQ8yPk9/Gemini-Generated-Image-xs4dcbxs4dcbxs4d-(1).png"
               alt="Avatar"
               data-ai-hint="futuristic avatar"
               className="w-full h-full object-cover rounded-full"
