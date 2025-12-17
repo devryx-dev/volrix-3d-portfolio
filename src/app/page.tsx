@@ -99,7 +99,7 @@ const PageContent = memo(() => {
                 asChild
               >
                 <Link
-                  href="https://www.instagram.com/"
+                  href="https://www.instagram.com/volrix_0/"
                   target="_blank"
                   aria-label="Follow me on Instagram"
                 >
