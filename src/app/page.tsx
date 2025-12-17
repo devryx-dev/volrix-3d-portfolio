@@ -1,48 +1,9 @@
 'use client';
 
-import React, { Suspense, useState, useEffect, memo } from 'react';
+import React, { Suspense, memo } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown } from 'lucide-react';
-
-const AmbientParticles = memo(() => {
-  const [particles, setParticles] = useState<any[]>([]);
-
-  useEffect(() => {
-    const newParticles = Array.from({ length: 50 }).map(() => ({
-      size: `${Math.random() * 3 + 1}px`,
-      left: `${Math.random() * 100}%`,
-      top: `${Math.random() * 100}%`,
-      duration: `${Math.random() * 20 + 10}s`,
-      delay: `-${Math.random() * 30}s`,
-    }));
-    setParticles(newParticles);
-  }, []);
-
-  if (particles.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none">
-      {particles.map((p, i) => (
-        <div
-          key={i}
-          className="absolute bg-primary/20 rounded-full"
-          style={{
-            width: p.size,
-            height: p.size,
-            left: p.left,
-            top: p.top,
-            animation: `float ${p.duration} ease-in-out infinite`,
-            animationDelay: p.delay,
-          }}
-        />
-      ))}
-    </div>
-  );
-});
-AmbientParticles.displayName = 'AmbientParticles';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -63,9 +24,12 @@ const PageContent = memo(() => {
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
         <div className="max-w-xs md:max-w-md space-y-2 text-left">
             <h2 className="font-headline text-2xl md:text-4xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
-                Hey, I’m Naeel — aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>.
+                Hey, I'm Naeel
             </h2>
-            <p className="font-headline text-lg md:text-2xl text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-lg md:text-2xl text-primary" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+                - aka 𝕍𝕆𝕃ℝ𝕀𝕏
+            </p>
+            <p className="font-headline text-base md:text-lg text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 Design. Code. Animate. Repeat.
             </p>
         </div>
@@ -92,17 +56,20 @@ const PageContent = memo(() => {
 });
 PageContent.displayName = 'PageContent';
 
+const PageLayout = ({ children }: { children: React.ReactNode }) => (
+  <main>
+    <div className="relative w-screen h-screen overflow-hidden bg-black">
+      {children}
+    </div>
+  </main>
+);
+
 export default function Home() {
   return (
-    <main>
-      <div className="relative w-screen h-screen overflow-hidden bg-black">
-        <Suspense fallback={null}>
-          <AmbientParticles />
-        </Suspense>
-        <Suspense fallback={null}>
-          <PageContent />
-        </Suspense>
-      </div>
-    </main>
+    <PageLayout>
+      <Suspense fallback={null}>
+        <PageContent />
+      </Suspense>
+    </PageLayout>
   );
 }
