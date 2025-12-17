@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, memo, useRef } from 'react';
+import React, { Suspense, memo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
