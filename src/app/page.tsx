@@ -95,7 +95,7 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-16 right-16 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
+        <div className="absolute bottom-20 right-8 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -183,10 +183,9 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
         </div>
         <div className="relative flex justify-center items-center h-80 md:h-full">
           <div
-            className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-primary/20 animate-[float_4s_ease-in-out_infinite]"
+            className="w-64 h-64 md:w-80 md:h-80 animate-[float_4s_ease-in-out_infinite]"
             style={{ animationDelay: '1s' }}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent rounded-full" />
             <img
               src="https://i.postimg.cc/BnQ8yPk9/Gemini-Generated-Image-xs4dcbxs4dcbxs4d-(1).png"
               alt="Avatar"
