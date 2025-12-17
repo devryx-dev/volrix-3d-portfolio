@@ -42,7 +42,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
-  const pathD = `M40,-100 Q${40 + curveAmount},500 40,1540`;
+  const pathD = `M ${curveAmount}, 0 V 1440 C -${curveAmount*2}, 1000, -${curveAmount*2}, 400, ${curveAmount}, 0 Z`;
 
   const dragRef = useRef(false);
   const lastYRef = useRef(0);
@@ -144,8 +144,8 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
       onPointerLeave={endDrag}
     >
       <svg
-        className="select-none h-full overflow-visible block aspect-[12/100] text-[2rem] md:text-[3rem] font-bold uppercase leading-none"
-        viewBox="0 0 80 1440"
+        className="select-none h-full overflow-visible block text-[2rem] md:text-[3rem] font-bold uppercase leading-none"
+        viewBox={`-${curveAmount*1.5} 0 ${curveAmount*2.5} 1440`}
       >
         <text
           ref={measureRef}
