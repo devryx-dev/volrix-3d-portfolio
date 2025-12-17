@@ -4,7 +4,7 @@ import React, { Suspense, memo, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, Monitor, Database, Wind } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
+import { Progress } from '@/components/ui/progress';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -132,6 +133,7 @@ const PageContent = memo(() => {
         </button>
       </div>
       <AboutSection ref={aboutSectionRef} />
+      <SkillsSection />
       <StatsSection />
       <TimelineSection />
     </>
@@ -203,6 +205,71 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
   );
 });
 AboutSection.displayName = 'AboutSection';
+
+const SkillsSection = () => {
+  const skills = [
+    { name: 'React', level: 95, icon: Code },
+    { name: 'Three.js / R3F', level: 85, icon: Layers },
+    { name: 'Next.js', level: 90, icon: Monitor },
+    { name: 'Tailwind CSS', level: 98, icon: Wind },
+    { name: 'Figma', level: 80, icon: Brush },
+    { name: 'Spline', level: 88, icon: '3D' },
+    { name: 'Node.js', level: 75, icon: Database },
+    { name: 'Motion Design', level: 92, icon: Rocket },
+  ];
+
+  return (
+    <section className="bg-background py-20 md:py-24 px-4">
+      <div className="container mx-auto">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
+          My <span className="text-primary">Tech Stack</span>
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {skills.map((skill, index) => (
+            <SkillCard key={index} skill={skill} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const SkillCard = ({ skill }: { skill: { name: string; level: number; icon: React.ElementType | string } }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (inView) {
+      // Animate the progress bar when it comes into view
+      setTimeout(() => setProgress(skill.level), 300);
+    }
+  }, [inView, skill.level]);
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        'p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 text-center transition-all duration-500 ease-out',
+        'hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50',
+        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      )}
+    >
+      <div className="flex items-center justify-center gap-4 mb-4">
+        {typeof skill.icon === 'string' ? (
+          <span className="font-bold text-primary text-2xl">{skill.icon}</span>
+        ) : (
+          <skill.icon className="w-8 h-8 text-primary" />
+        )}
+        <h3 className="font-headline text-xl font-bold text-foreground">{skill.name}</h3>
+      </div>
+      <Progress value={progress} className="h-2 bg-primary/20" />
+      <p className="text-xs text-foreground/50 mt-2 text-right">{skill.level}% Proficiency</p>
+    </div>
+  );
+};
 
 const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number }) => {
   const [count, setCount] = useState(0);
@@ -378,7 +445,7 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
       ref={itemRef}
       className={cn(
         'relative group md:w-1/2',
-        isLeft ? 'md:self-start md:pr-8 text-right' : 'md:self-end md:pl-8 text-left',
+        isLeft ? 'self-start pr-8 text-right' : 'self-end pl-8 text-left',
         'transition-all duration-700 ease-out',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
@@ -386,15 +453,16 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
       {/* Connector Dot */}
       <div className={cn(
         "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
-        isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
-        'left-0 -ml-2 md:left-auto md:ml-0',
+        isLeft ? 'right-0 -mr-2' : 'left-0 -ml-2',
+        'left-0 -ml-2 md:left-auto md:ml-0', // Mobile override
         'group-hover:scale-125'
       )} />
 
       {/* Card */}
       <div className={cn(
           "w-full p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 transition-all duration-300",
-          "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50"
+          "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50",
+           isLeft ? 'md:text-right' : 'md:text-left', 'text-left' // Mobile override
       )}>
         <p className="text-sm font-bold text-primary mb-1">{milestone.year}</p>
         <h3 className="font-headline text-2xl font-bold text-foreground">{milestone.title}</h3>
