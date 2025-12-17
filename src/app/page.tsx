@@ -59,7 +59,7 @@ export default function Home() {
         <div className="absolute top-4 left-4 z-20">
             <h1 className="group font-headline text-4xl md:text-5xl font-extrabold tracking-tighter relative">
               <span className="bg-gradient-to-r from-purple-500 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
-                Volrix
+                𝕍𝕆𝕃ℝ𝕀𝕏
               </span>
               <span className="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-teal-400 to-cyan-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 via-teal-400 to-cyan-400 rounded-full blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-300 -z-10"></div>
