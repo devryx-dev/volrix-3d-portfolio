@@ -45,15 +45,15 @@ const PageContent = memo(() => {
         </div>
 
         <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
-          <div className="max-w-xs md:max-w-md space-y-2 text-left">
+          <div className="max-w-xs md:max-w-md space-y-4 text-left">
             <h2
-              className="font-headline text-xl md:text-2xl font-bold"
+              className="font-headline text-2xl md:text-4xl font-bold"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}
             >
               Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p
-              className="font-headline text-lg md:text-xl text-white"
+              className="font-headline text-xl md:text-2xl text-white"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
@@ -64,7 +64,7 @@ const PageContent = memo(() => {
             >
               Design. Code. Animate. Repeat.
             </p>
-            <p className="text-sm text-foreground/60 max-w-sm">
+            <p className="text-base text-foreground/60 max-w-sm">
               I’m{' '}
               <span
                 className="px-1 -mx-1 rounded"
@@ -95,7 +95,7 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-20 right-8 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
+        <div className="absolute bottom-20 right-20 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -183,7 +183,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
         </div>
         <div className="relative flex justify-center items-center h-80 md:h-full">
           <div
-            className="w-64 h-64 md:w-80 md:h-80 animate-[float_4s_ease-in-out_infinite]"
+            className="w-72 h-72 md:w-96 md:h-96 animate-[float_4s_ease-in-out_infinite]"
             style={{ animationDelay: '1s' }}
           >
             <img
@@ -193,8 +193,6 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <div className="absolute -top-10 -left-10 w-24 h-24 bg-accent/10 rounded-full filter blur-xl animate-[float_5s_ease-in-out_infinite]" />
-          <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-primary/10 rounded-full filter blur-2xl animate-[float_6s_ease-in-out_infinite]" />
         </div>
       </div>
     </section>
