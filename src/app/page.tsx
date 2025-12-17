@@ -53,13 +53,13 @@ const PageContent = memo(() => {
               Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p
-              className="font-headline text-2xl md:text-3xl text-white"
+              className="font-headline text-xl md:text-2xl text-white"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
             <p
-              className="font-headline text-lg md:text-xl text-foreground/70"
+              className="font-headline text-md md:text-lg text-foreground/70"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               Design. Code. Animate. Repeat.
@@ -95,13 +95,13 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-5 right-5 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
+        <div className="absolute bottom-10 right-10 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   variant="link"
-                  className="text-foreground/60 hover:text-primary-foreground transition-transform duration-200 hover:scale-105"
+                  className="text-primary-foreground transition-transform duration-200 hover:scale-105"
                   asChild
                 >
                   <Link
@@ -188,7 +188,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent rounded-full" />
             <img
-              src="https://picsum.photos/seed/volrix-avatar/400/400"
+              src="https://i.postimg.cc/sDWKXqgR/Gemini-Generated-Image-xs4dcbxs4dcbxs4d.png"
               alt="Avatar"
               data-ai-hint="futuristic avatar"
               className="w-full h-full object-cover rounded-full p-2 border-2 border-primary/50"
