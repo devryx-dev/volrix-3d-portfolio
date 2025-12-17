@@ -1,10 +1,52 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown, Briefcase, Mail, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+interface Particle {
+  id: number;
+  style: React.CSSProperties;
+}
+
+const AmbientParticles = () => {
+  const [particles, setParticles] = useState<Particle[]>([]);
+
+  useEffect(() => {
+    const generateParticles = () => {
+      const newParticles = Array.from({ length: 50 }).map((_, i) => ({
+        id: i,
+        style: {
+          width: `${Math.random() * 3 + 1}px`,
+          height: `${Math.random() * 3 + 1}px`,
+          left: `${Math.random() * 100}%`,
+          top: `${Math.random() * 100}%`,
+          animation: `float ${
+            Math.random() * 20 + 10
+          }s ease-in-out infinite`,
+          animationDelay: `${Math.random() * -30}s`,
+        },
+      }));
+      setParticles(newParticles);
+    };
+    generateParticles();
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-0 pointer-events-none">
+      {particles.map((p) => (
+        <div
+          key={p.id}
+          className="absolute bg-primary/20 rounded-full"
+          style={p.style}
+        />
+      ))}
+    </div>
+  );
+};
+
 
 export default function Home() {
   const ROBOT_SCENE_URL =
@@ -14,24 +56,7 @@ export default function Home() {
     <main>
       <div className="relative w-screen h-screen overflow-hidden bg-background">
         {/* Ambient Particles */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          {Array.from({ length: 50 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute bg-primary/20 rounded-full"
-              style={{
-                width: `${Math.random() * 3 + 1}px`,
-                height: `${Math.random() * 3 + 1}px`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animation: `float ${
-                  Math.random() * 20 + 10
-                }s ease-in-out infinite`,
-                animationDelay: `${Math.random() * -30}s`,
-              }}
-            />
-          ))}
-        </div>
+        <AmbientParticles />
 
         {/* Top Navigation */}
         <div className="absolute top-0 left-0 right-0 z-20 flex justify-center p-4">
@@ -75,6 +100,20 @@ export default function Home() {
         </div>
       </div>
       <style jsx>{`
+        @keyframes float {
+          0% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          50% {
+            opacity: 1;
+          }
+          100% {
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y));
+            opacity: 0;
+          }
+        }
+
         @keyframes float {
           0% {
             transform: translate(0, 0);
