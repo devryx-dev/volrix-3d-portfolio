@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown } from 'lucide-react';
@@ -43,7 +43,8 @@ const AmbientParticles = () => {
   );
 };
 
-const PageContent = () => {
+
+const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
     'https://prod.spline.design/PyzDhpQ9E5f1E3MT/scene.splinecode';
 
@@ -85,7 +86,9 @@ const PageContent = () => {
       </div>
     </>
   );
-};
+});
+
+PageContent.displayName = 'PageContent';
 
 
 export default function Home() {
