@@ -23,18 +23,18 @@ const PageContent = memo(() => {
       </div>
       
       <div className="absolute right-0 md:right-4 top-1/2 -translate-y-1/2 z-20 h-full w-16 md:w-24">
-        <CurvedLoop marqueeText="Interactive Web Developer -" />
+        <CurvedLoop marqueeText="Design. Code. Animate. Repeat." className="fill-primary/40" />
       </div>
 
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
         <div className="max-w-xs md:max-w-md space-y-4 text-left">
-            <h2 className="font-headline text-3xl md:text-5xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
+            <h2 className="font-headline text-4xl md:text-6xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
                 Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
-            <p className="font-headline text-xl md:text-3xl text-white" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-2xl md:text-4xl text-white" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
-            <p className="font-headline text-lg md:text-xl text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-xl md:text-2xl text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 Design. Code. Animate. Repeat.
             </p>
             <p className="text-sm md:text-base text-foreground/60 max-w-sm">
