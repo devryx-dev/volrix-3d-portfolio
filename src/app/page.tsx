@@ -89,13 +89,13 @@ const PageContent = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-10 right-10 z-20 bg-background/80 backdrop-blur-sm rounded-tl-lg p-1 pr-2">
+      <div className="absolute bottom-5 right-5 z-20 bg-background hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="link"
-                className="text-foreground/60 hover:text-foreground transition-transform duration-200 hover:scale-105"
+                className="text-foreground/60 hover:text-primary-foreground transition-transform duration-200 hover:scale-105"
                 asChild
               >
                 <Link
@@ -103,7 +103,7 @@ const PageContent = memo(() => {
                   target="_blank"
                   aria-label="Follow me on Instagram"
                 >
-                  <Instagram className="h-5 w-5" />
+                  <Instagram className="h-5 w-4" />
                   <span>Follow me</span>
                 </Link>
               </Button>
