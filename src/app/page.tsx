@@ -4,6 +4,7 @@ import React, { Suspense, memo } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown } from 'lucide-react';
+import CurvedLoop from '@/components/ui/curved-loop';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -19,6 +20,10 @@ const PageContent = memo(() => {
 
       <div className="absolute top-0 left-0 right-0 z-20 flex justify-center p-4">
         <AnimeNavBarDemo />
+      </div>
+      
+      <div className="absolute right-0 md:right-4 top-1/2 -translate-y-1/2 z-20 h-full w-16 md:w-24">
+        <CurvedLoop marqueeText="Interactive Web Developer -" />
       </div>
 
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
