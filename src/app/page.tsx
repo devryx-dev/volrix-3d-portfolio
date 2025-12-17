@@ -33,7 +33,7 @@ const PageContent = memo(() => {
                 Design. Code. Animate. Repeat.
             </p>
             <p className="text-sm md:text-base text-foreground/60 max-w-sm">
-                I’m <span className="underline decoration-primary underline-offset-4">passionate</span> about creating interactive web experiences that blend design, motion, and code. Every project I build tells a story and engages users in a unique way.
+                I’m <span className="bg-primary/30 px-1 -mx-1 rounded">passionate</span> about creating interactive web experiences that blend design, motion, and code. Every project I build tells a story and engages users in a unique way.
             </p>
         </div>
       </div>
