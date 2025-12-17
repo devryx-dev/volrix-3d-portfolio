@@ -222,8 +222,6 @@ const TimelineSection = () => {
         const { top, height } = timeline.getBoundingClientRect();
         const windowHeight = window.innerHeight;
         
-        // Calculate progress from when the top of the section enters the viewport
-        // until the bottom of the section leaves the viewport.
         const start = windowHeight;
         const end = -height;
         
@@ -233,7 +231,7 @@ const TimelineSection = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
+    handleScroll(); 
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -257,12 +255,12 @@ const TimelineSection = () => {
           </div>
 
           {/* Milestone Items */}
-          <div className="space-y-16">
+          <div className="relative flex flex-col gap-y-16">
             {milestones.map((milestone, index) => (
               <TimelineItem
                 key={index}
                 milestone={milestone}
-                isRight={index % 2 !== 0}
+                isLeft={index % 2 === 0}
               />
             ))}
           </div>
@@ -272,7 +270,7 @@ const TimelineSection = () => {
   );
 };
 
-const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean }) => {
+const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }) => {
   const itemRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -284,7 +282,7 @@ const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.3, triggerOnce: true }
+      { threshold: 0.3 }
     );
 
     if (itemRef.current) {
@@ -302,8 +300,8 @@ const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean
     <div
       ref={itemRef}
       className={cn(
-        'relative flex items-center justify-between md:justify-normal md:w-1/2 group',
-        isRight ? 'md:self-end md:pl-8' : 'md:pr-8',
+        'relative group md:w-1/2',
+        isLeft ? 'md:self-start md:pr-8' : 'md:self-end md:pl-8',
         'transition-all duration-700 ease-out',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
@@ -311,7 +309,8 @@ const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean
       {/* Connector Dot */}
       <div className={cn(
         "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
-        isRight ? 'md:-left-2 left-auto right-[calc(100%-12px)]' : 'md:-right-2 right-auto left-[calc(100%-12px)]',
+        isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
+        'left-0 -ml-2 md:left-auto md:ml-0',
         'group-hover:scale-125'
       )} />
 
@@ -330,6 +329,7 @@ const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean
     </div>
   );
 };
+
 
 const PageLayout = ({ children }: { children: React.ReactNode }) => (
   <main>
