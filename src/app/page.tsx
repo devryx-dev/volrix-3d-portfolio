@@ -18,16 +18,6 @@ export default function Home() {
           scene={ROBOT_SCENE_URL}
           className="absolute inset-0 z-0"
         />
-        <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-          <div className="w-full max-w-4xl px-4 text-center text-white drop-shadow-lg">
-            <h1 className="text-5xl md:text-7xl font-bold font-headline text-shadow-lg">
-              Volrix
-            </h1>
-            <p className="mt-4 text-lg md:text-2xl text-foreground/80">
-              Crafting Digital Experiences, One Line of Code at a Time.
-            </p>
-          </div>
-        </div>
       </div>
     </main>
   );
