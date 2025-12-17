@@ -4,7 +4,7 @@ import React, { Suspense, memo, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,6 +14,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useInView } from 'react-intersection-observer';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -48,19 +49,19 @@ const PageContent = memo(() => {
         <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
           <div className="max-w-xs md:max-w-md space-y-4 text-left">
             <h2
-              className="font-headline text-base md:text-xl font-bold"
+              className="font-headline text-4xl md:text-5xl font-bold"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}
             >
               Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p
-              className="font-headline text-base md:text-lg text-white"
+              className="font-headline text-xl md:text-2xl text-white"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
             <p
-              className="font-headline text-sm md:text-base text-foreground/70"
+              className="font-headline text-lg md:text-xl text-foreground/70"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               Design. Code. Animate. Repeat.
@@ -96,13 +97,13 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-10 right-10 z-20 bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2">
+        <div className="absolute bottom-10 right-10 z-20 ">
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   variant="link"
-                  className="text-primary-foreground transition-transform duration-200 hover:scale-105"
+                  className="text-primary-foreground bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2"
                   asChild
                 >
                   <Link
@@ -131,6 +132,7 @@ const PageContent = memo(() => {
         </button>
       </div>
       <AboutSection ref={aboutSectionRef} />
+      <StatsSection />
       <TimelineSection />
     </>
   );
@@ -201,6 +203,81 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
   );
 });
 AboutSection.displayName = 'AboutSection';
+
+const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number }) => {
+  const [count, setCount] = useState(0);
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
+  useEffect(() => {
+    if (inView) {
+      let start = 0;
+      const stepTime = Math.abs(Math.floor(duration * 1000 / end));
+      const timer = setInterval(() => {
+        start += 1;
+        setCount(start);
+        if (start === end) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+      return () => clearInterval(timer);
+    }
+  }, [inView, end, duration]);
+
+  return <span ref={ref}>{count}</span>;
+};
+
+const StatsSection = () => {
+  const stats = [
+    { number: 6, label: 'Years of Experience', icon: Award },
+    { number: 42, label: 'Projects Completed', icon: GitFork },
+    { number: 30, label: 'Happy Clients', icon: Smile },
+    { number: 99, label: 'Five Star Reviews', icon: Star },
+  ];
+
+  return (
+    <section className="bg-background py-20 md:py-24 px-4">
+      <div className="container mx-auto">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
+          By The <span className="text-primary">Numbers</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {stats.map((stat, index) => (
+            <StatCard key={index} stat={stat} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const StatCard = ({ stat }: { stat: { number: number; label: string; icon: React.ElementType } }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        'relative p-8 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 text-center transition-all duration-500 ease-out',
+        'hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50',
+        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      )}
+    >
+      <div className="relative z-10">
+        <p className="font-headline text-6xl font-bold text-primary mb-2">
+          <AnimatedCounter end={stat.number} />+
+        </p>
+        <p className="text-foreground/70">{stat.label}</p>
+      </div>
+       <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0" />
+    </div>
+  );
+};
 
 
 const TimelineSection = () => {
@@ -301,7 +378,7 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
       ref={itemRef}
       className={cn(
         'relative group md:w-1/2',
-        isLeft ? 'md:self-start md:pr-8' : 'md:self-end md:pl-8',
+        isLeft ? 'md:self-start md:pr-8 text-right' : 'md:self-end md:pl-8 text-left',
         'transition-all duration-700 ease-out',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
@@ -322,7 +399,7 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
         <p className="text-sm font-bold text-primary mb-1">{milestone.year}</p>
         <h3 className="font-headline text-2xl font-bold text-foreground">{milestone.title}</h3>
         <p className="text-foreground/70 mt-2">{milestone.description}</p>
-        <div className="absolute top-4 right-4 text-primary/50 group-hover:text-primary transition-colors">
+        <div className={cn("absolute top-4 text-primary/50 group-hover:text-primary transition-colors", isLeft ? "left-4" : "right-4")}>
           <milestone.icon className="w-6 h-6" />
         </div>
       </div>
