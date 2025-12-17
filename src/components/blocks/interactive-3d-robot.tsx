@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, memo } from 'react';
 const Spline = lazy(() => import('@splinetool/react-spline'));
 
 interface InteractiveRobotSplineProps {
@@ -8,10 +8,10 @@ interface InteractiveRobotSplineProps {
   className?: string;
 }
 
-export function InteractiveRobotSpline({
+const InteractiveRobotSplineComponent = ({
   scene,
   className,
-}: InteractiveRobotSplineProps) {
+}: InteractiveRobotSplineProps) => {
   return (
     <Suspense
       fallback={
@@ -47,4 +47,6 @@ export function InteractiveRobotSpline({
       <Spline scene={scene} className={className} />
     </Suspense>
   );
-}
+};
+
+export const InteractiveRobotSpline = memo(InteractiveRobotSplineComponent);
