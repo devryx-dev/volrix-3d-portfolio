@@ -12,7 +12,7 @@ const PageContent = memo(() => {
   return (
     <>
       <div className="absolute top-4 left-4 z-20">
-        <h1 className="group font-headline text-lg md:text-xl font-extrabold tracking-tighter relative text-primary">
+        <h1 className="font-headline text-lg text-primary">
           𝕍𝕆𝕃ℝ𝕀𝕏
         </h1>
       </div>
@@ -24,9 +24,9 @@ const PageContent = memo(() => {
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
         <div className="max-w-xs md:max-w-md space-y-2 text-left">
             <h2 className="font-headline text-2xl md:text-4xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
-                Hey, I'm Naeel
+                Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
-            <p className="font-headline text-lg md:text-2xl text-primary" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-lg md:text-2xl text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 - aka 𝕍𝕆𝕃ℝ𝕀𝕏
             </p>
             <p className="font-headline text-base md:text-lg text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
