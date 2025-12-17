@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, memo, useRef, useEffect } from 'react';
+import React, { Suspense, memo, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
@@ -13,6 +13,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -47,24 +48,24 @@ const PageContent = memo(() => {
         <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
           <div className="max-w-xs md:max-w-md space-y-4 text-left">
             <h2
-              className="font-headline text-4xl md:text-5xl font-bold"
+              className="font-headline text-3xl md:text-4xl font-bold"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}
             >
               Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
             <p
-              className="font-headline text-2xl md:text-3xl text-white"
+              className="font-headline text-xl md:text-2xl text-white"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
             <p
-              className="font-headline text-lg md:text-xl text-foreground/70"
+              className="font-headline text-base md:text-lg text-foreground/70"
               style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}
             >
               Design. Code. Animate. Repeat.
             </p>
-            <p className="text-lg text-foreground/60 max-w-sm">
+            <p className="text-base text-foreground/60 max-w-sm">
               I’m{' '}
               <span
                 className="px-1 -mx-1 rounded"
@@ -182,9 +183,9 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
             ))}
           </div>
         </div>
-        <div className="relative flex justify-center items-center h-80 md:h-96">
+        <div className="relative flex justify-center items-center h-96 md:h-[28rem]">
           <div
-            className="w-80 h-80 md:w-96 md:h-96 animate-[float_4s_ease-in-out_infinite]"
+            className="w-96 h-96 md:w-[28rem] md:h-[28rem] animate-[float_4s_ease-in-out_infinite]"
             style={{ animationDelay: '1s' }}
           >
             <img
@@ -204,97 +205,65 @@ AboutSection.displayName = 'AboutSection';
 
 const TimelineSection = () => {
   const milestones = [
-    {
-      year: '2018',
-      title: 'Started Coding',
-      description: 'Began my journey with HTML & CSS, building my first static websites and learning the fundamentals of web structure.',
-      icon: CodeXml,
-    },
-    {
-      year: '2020',
-      title: 'First Freelance Project',
-      description: 'Took on my first client project, delivering a responsive business website and gaining real-world experience.',
-      icon: Briefcase,
-    },
-    {
-      year: '2021',
-      title: 'Learned React & 3D',
-      description: 'Dived deep into React and started experimenting with 3D interactions using libraries like Three.js and React Three Fiber.',
-      icon: Lightbulb,
-    },
-    {
-      year: '2023',
-      title: 'Built Interactive Portfolios',
-      description: 'Focused on creating immersive and animated portfolio websites for creative professionals, pushing the boundaries of web experiences.',
-      icon: Rocket,
-    },
-    {
-      year: '2024',
-      title: 'Launched Main Portfolio',
-      description: 'Launched this portfolio to showcase my skills in creative development, motion design, and interactive 3D graphics.',
-      icon: Award,
-    },
+    { year: '2018', title: 'Started Coding', description: 'Began my journey with HTML & CSS, building my first static websites.', icon: CodeXml },
+    { year: '2020', title: 'First Freelance Project', description: 'Delivered a responsive business website, gaining real-world experience.', icon: Briefcase },
+    { year: '2021', title: 'Learned React & 3D', description: 'Dived into React and started experimenting with Three.js & R3F.', icon: Lightbulb },
+    { year: '2023', title: 'Built Interactive Portfolios', description: 'Focused on creating immersive, animated portfolio websites.', icon: Rocket },
+    { year: '2024', title: 'Launched Main Portfolio', description: 'Showcasing my skills in creative development and motion design.', icon: Award },
   ];
 
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in-up');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    cardRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      cardRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
+    const handleScroll = () => {
+      const timeline = timelineRef.current;
+      if (timeline) {
+        const { top, height } = timeline.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        
+        // Calculate progress from when the top of the section enters the viewport
+        // until the bottom of the section leaves the viewport.
+        const start = windowHeight;
+        const end = -height;
+        
+        const progress = Math.max(0, Math.min(1, (start - top) / (start - end)));
+        setScrollProgress(progress);
+      }
     };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial check
+
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <section className="bg-background py-20 md:py-32 px-4">
       <div className="container mx-auto">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-24">
           My <span className="text-primary">Journey</span>
         </h2>
-        <div className="relative">
-          <div className="absolute left-4 md:left-1/2 -translate-x-1/2 h-full w-0.5 bg-border"></div>
-          <div className="space-y-12">
+        <div ref={timelineRef} className="relative w-full max-w-4xl mx-auto">
+          {/* Central Line */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-0 w-1 h-full bg-border/30">
+            <div
+              className="w-full bg-primary transition-all duration-100 ease-linear"
+              style={{ 
+                height: `${scrollProgress * 100}%`,
+                boxShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'
+              }}
+            />
+          </div>
+
+          {/* Milestone Items */}
+          <div className="space-y-16">
             {milestones.map((milestone, index) => (
-              <div
+              <TimelineItem
                 key={index}
-                ref={el => cardRefs.current[index] = el}
-                className="opacity-0 grid md:grid-cols-[1fr_auto_1fr] items-center gap-8"
-              >
-                <div className={`md:col-start-1 md:col-end-2 ${index % 2 === 0 ? 'md:order-1' : 'md:order-3 md:text-right'}`}>
-                  <div className={`inline-block p-6 rounded-lg bg-card/50 border border-primary/20 hover:scale-105 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 md:ml-auto ${index % 2 === 0 ? '' : 'md:mr-auto'}`}>
-                    <h3 className="font-headline text-2xl font-bold text-primary">{milestone.title}</h3>
-                    <p className="text-foreground/60 mt-2">{milestone.description}</p>
-                  </div>
-                </div>
-
-                <div className={`md:col-start-2 md:col-end-3 relative ${index % 2 === 0 ? 'md:order-2' : 'md:order-2'}`}>
-                  <div className="absolute top-1/2 -translate-y-1/2 md:static md:transform-none">
-                    <div className="bg-primary rounded-full h-12 w-12 flex items-center justify-center -ml-6 md:ml-0">
-                      <milestone.icon className="w-6 h-6 text-primary-foreground" />
-                    </div>
-                    <p className="text-center text-sm font-bold text-primary mt-2 ml-2 md:ml-0">{milestone.year}</p>
-                  </div>
-                </div>
-
-                <div className={`hidden md:block ${index % 2 === 0 ? 'md:order-3' : 'md:order-1'}`}></div>
-              </div>
+                milestone={milestone}
+                isRight={index % 2 !== 0}
+              />
             ))}
           </div>
         </div>
@@ -303,6 +272,64 @@ const TimelineSection = () => {
   );
 };
 
+const TimelineItem = ({ milestone, isRight }: { milestone: any; isRight: boolean }) => {
+  const itemRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3, triggerOnce: true }
+    );
+
+    if (itemRef.current) {
+      observer.observe(itemRef.current);
+    }
+
+    return () => {
+      if (itemRef.current) {
+        observer.unobserve(itemRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={itemRef}
+      className={cn(
+        'relative flex items-center justify-between md:justify-normal md:w-1/2 group',
+        isRight ? 'md:self-end md:pl-8' : 'md:pr-8',
+        'transition-all duration-700 ease-out',
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      )}
+    >
+      {/* Connector Dot */}
+      <div className={cn(
+        "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
+        isRight ? 'md:-left-2 left-auto right-[calc(100%-12px)]' : 'md:-right-2 right-auto left-[calc(100%-12px)]',
+        'group-hover:scale-125'
+      )} />
+
+      {/* Card */}
+      <div className={cn(
+          "w-full p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 transition-all duration-300",
+          "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50"
+      )}>
+        <p className="text-sm font-bold text-primary mb-1">{milestone.year}</p>
+        <h3 className="font-headline text-2xl font-bold text-foreground">{milestone.title}</h3>
+        <p className="text-foreground/70 mt-2">{milestone.description}</p>
+        <div className="absolute top-4 right-4 text-primary/50 group-hover:text-primary transition-colors">
+          <milestone.icon className="w-6 h-6" />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const PageLayout = ({ children }: { children: React.ReactNode }) => (
   <main>
