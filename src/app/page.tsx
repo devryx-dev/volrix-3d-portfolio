@@ -52,7 +52,7 @@ const PageContent = memo(() => {
     <>
       <div className="absolute top-4 left-4 z-20">
         <h1 className="group font-headline text-lg md:text-xl font-extrabold tracking-tighter relative">
-          <span className="bg-gradient-to-r from-primary via-primary/70 to-background bg-clip-text text-transparent">
+          <span className="text-primary">
             𝕍𝕆𝕃ℝ𝕀𝕏
           </span>
           <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary via-primary/70 to-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
@@ -91,8 +91,8 @@ export default function Home() {
       <div className="relative w-screen h-screen overflow-hidden bg-black">
         <Suspense fallback={null}>
           <AmbientParticles />
+          <PageContent />
         </Suspense>
-        <PageContent />
       </div>
     </main>
   );
