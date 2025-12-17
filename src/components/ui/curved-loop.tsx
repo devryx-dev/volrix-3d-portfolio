@@ -42,7 +42,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
-  const pathD = `M ${curveAmount}, 0 V 1440 C -${curveAmount*2}, 1000, -${curveAmount*2}, 400, ${curveAmount}, 0 Z`;
+  const pathD = `M ${curveAmount} 0 C -${curveAmount} 300, -${curveAmount} 1140, ${curveAmount} 1440`;
 
   const dragRef = useRef(false);
   const lastYRef = useRef(0);
