@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Briefcase, Mail, FileText } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface Particle {
@@ -79,22 +79,6 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Right Floating Action Buttons */}
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3">
-          <Button variant="outline" size="icon" className="bg-background/30 backdrop-blur-sm border-primary/20 hover:bg-primary/10 hover:scale-105 transition-all duration-200 group">
-              <Briefcase className="h-5 w-5 text-foreground/80 group-hover:text-primary-foreground transition-colors" />
-              <span className="sr-only">View Work</span>
-          </Button>
-          <Button variant="outline" size="icon" className="bg-background/30 backdrop-blur-sm border-primary/20 hover:bg-primary/10 hover:scale-105 transition-all duration-200 group">
-              <Mail className="h-5 w-5 text-foreground/80 group-hover:text-primary-foreground transition-colors" />
-              <span className="sr-only">Contact</span>
-          </Button>
-           <Button variant="outline" size="icon" className="bg-background/30 backdrop-blur-sm border-primary/20 hover:bg-primary/10 hover:scale-105 transition-all duration-200 group">
-              <FileText className="h-5 w-5 text-foreground/80 group-hover:text-primary-foreground transition-colors" />
-              <span className="sr-only">Resume</span>
-          </Button>
-        </div>
-
         {/* Bottom Scroll Indicator */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-foreground/60 animate-bounce">
           <span className="text-xs uppercase tracking-widest">Scroll</span>
