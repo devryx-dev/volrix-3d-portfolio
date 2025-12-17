@@ -57,7 +57,7 @@ export default function Home() {
     <main>
       <div className="relative w-screen h-screen overflow-hidden bg-background">
         <div className="absolute top-4 left-4 z-20">
-            <h1 className="group font-headline text-4xl md:text-5xl font-extrabold tracking-tighter relative">
+            <h1 className="group font-headline text-2xl md:text-3xl font-extrabold tracking-tighter relative">
               <span className="bg-gradient-to-r from-purple-500 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
                 𝕍𝕆𝕃ℝ𝕀𝕏
               </span>
