@@ -9,6 +9,7 @@ import {
   FC,
   PointerEvent,
 } from 'react';
+import { cn } from '@/lib/utils';
 
 interface CurvedLoopProps {
   marqueeText?: string;
