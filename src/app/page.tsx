@@ -27,7 +27,9 @@ const AmbientParticles = () => {
             Math.random() * 20 + 10
           }s ease-in-out infinite`,
           animationDelay: `${Math.random() * -30}s`,
-        },
+          '--tw-translate-x': `${Math.random() * 60 - 30}px`,
+          '--tw-translate-y': `${Math.random() * 60 - 30}px`,
+        } as React.CSSProperties,
       }));
       setParticles(newParticles);
     };
@@ -99,7 +101,7 @@ export default function Home() {
           <ArrowDown className="h-4 w-4" />
         </div>
       </div>
-      <style jsx>{`
+      <style jsx global>{`
         @keyframes float {
           0% {
             transform: translate(0, 0);
@@ -110,22 +112,6 @@ export default function Home() {
           }
           100% {
             transform: translate(var(--tw-translate-x), var(--tw-translate-y));
-            opacity: 0;
-          }
-        }
-
-        @keyframes float {
-          0% {
-            transform: translate(0, 0);
-            opacity: 0;
-          }
-          50% {
-            opacity: 1;
-          }
-          100% {
-            transform: translate(${Math.random() * 60 - 30}px, ${
-              Math.random() * 60 - 30
-            }px);
             opacity: 0;
           }
         }
