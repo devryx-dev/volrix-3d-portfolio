@@ -1,10 +1,11 @@
 'use client';
 
-import React, { Suspense, memo, useRef, useEffect, useState } from 'react';
+import React,
+{ Suspense, memo, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, Monitor, Database, Wind } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,7 +16,6 @@ import {
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
-import { Progress } from '@/components/ui/progress';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -133,7 +133,6 @@ const PageContent = memo(() => {
         </button>
       </div>
       <AboutSection ref={aboutSectionRef} />
-      <SkillsSection />
       <StatsSection />
       <TimelineSection />
     </>
@@ -205,71 +204,6 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
   );
 });
 AboutSection.displayName = 'AboutSection';
-
-const SkillsSection = () => {
-  const skills = [
-    { name: 'React', level: 95, icon: Code },
-    { name: 'Three.js / R3F', level: 85, icon: Layers },
-    { name: 'Next.js', level: 90, icon: Monitor },
-    { name: 'Tailwind CSS', level: 98, icon: Wind },
-    { name: 'Figma', level: 80, icon: Brush },
-    { name: 'Spline', level: 88, icon: '3D' },
-    { name: 'Node.js', level: 75, icon: Database },
-    { name: 'Motion Design', level: 92, icon: Rocket },
-  ];
-
-  return (
-    <section className="bg-background py-20 md:py-24 px-4">
-      <div className="container mx-auto">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
-          My <span className="text-primary">Tech Stack</span>
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {skills.map((skill, index) => (
-            <SkillCard key={index} skill={skill} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const SkillCard = ({ skill }: { skill: { name: string; level: number; icon: React.ElementType | string } }) => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    if (inView) {
-      // Animate the progress bar when it comes into view
-      setTimeout(() => setProgress(skill.level), 300);
-    }
-  }, [inView, skill.level]);
-
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        'p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 text-center transition-all duration-500 ease-out',
-        'hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50',
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      )}
-    >
-      <div className="flex items-center justify-center gap-4 mb-4">
-        {typeof skill.icon === 'string' ? (
-          <span className="font-bold text-primary text-2xl">{skill.icon}</span>
-        ) : (
-          <skill.icon className="w-8 h-8 text-primary" />
-        )}
-        <h3 className="font-headline text-xl font-bold text-foreground">{skill.name}</h3>
-      </div>
-      <Progress value={progress} className="h-2 bg-primary/20" />
-      <p className="text-xs text-foreground/50 mt-2 text-right">{skill.level}% Proficiency</p>
-    </div>
-  );
-};
 
 const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number }) => {
   const [count, setCount] = useState(0);
