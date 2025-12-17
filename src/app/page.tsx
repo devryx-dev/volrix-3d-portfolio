@@ -12,7 +12,7 @@ const PageContent = memo(() => {
   return (
     <>
       <div className="absolute top-4 left-4 z-20">
-        <h1 className="font-headline text-sm bg-gradient-to-br from-primary to-primary/30 text-transparent bg-clip-text">
+        <h1 className="font-headline text-sm text-primary">
           <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
         </h1>
       </div>
@@ -23,13 +23,13 @@ const PageContent = memo(() => {
 
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 animate-in fade-in duration-1000">
         <div className="max-w-xs md:max-w-md space-y-2 text-left">
-            <h2 className="font-headline text-2xl md:text-4xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
+            <h2 className="font-headline text-3xl md:text-5xl font-bold text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.3)' }}>
                 Hey, I'm <span className="text-primary">Naeel</span>
             </h2>
-            <p className="font-headline text-lg md:text-2xl text-foreground" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-xl md:text-3xl text-white" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 - aka <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
             </p>
-            <p className="font-headline text-base md:text-lg text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
+            <p className="font-headline text-lg md:text-xl text-foreground/70" style={{ textShadow: '0 2px 10px hsla(var(--primary), 0.2)' }}>
                 Design. Code. Animate. Repeat.
             </p>
         </div>
