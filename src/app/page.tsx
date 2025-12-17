@@ -57,6 +57,12 @@ export default function Home() {
   return (
     <main>
       <div className="relative w-screen h-screen overflow-hidden bg-background">
+        <div className="absolute top-4 left-4 z-20">
+            <h1 className="font-headline text-2xl font-bold text-foreground">
+                Volrix
+            </h1>
+        </div>
+
         {/* Ambient Particles */}
         <AmbientParticles />
 
