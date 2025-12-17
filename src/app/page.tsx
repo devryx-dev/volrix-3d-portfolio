@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
+import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 
 export default function Home() {
   const ROBOT_SCENE_URL =
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <main>
       <div className="relative w-screen h-screen overflow-hidden bg-background">
+        <AnimeNavBarDemo />
         <InteractiveRobotSpline
           scene={ROBOT_SCENE_URL}
           className="absolute inset-0 z-0"

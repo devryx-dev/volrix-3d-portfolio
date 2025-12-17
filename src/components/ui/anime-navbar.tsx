@@ -1,0 +1,65 @@
+'use client';
+
+import React, { useState } from 'react';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
+
+export function AnimeNavBar({
+  items,
+  defaultActive,
+  className,
+}: {
+  items: {
+    name: string;
+    url: string;
+    href: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[];
+  defaultActive: string;
+  className?: string;
+}) {
+  const [activeItem, setActiveItem] = useState(defaultActive);
+
+  return (
+    <nav
+      className={cn(
+        'relative flex w-max mx-auto border border-primary/20 rounded-full bg-background/70 backdrop-blur-sm z-20 overflow-hidden p-2',
+        className
+      )}
+    >
+      {items.map((item) => (
+        <Link
+          key={item.name}
+          href={item.href}
+          className={cn(
+            'relative px-4 py-2 text-sm font-medium rounded-full transition-colors duration-300 ease-in-out',
+            activeItem === item.name
+              ? 'text-primary-foreground'
+              : 'text-foreground/60 hover:text-foreground'
+          )}
+          onClick={() => setActiveItem(item.name)}
+        >
+          <div className="relative z-10 flex items-center gap-2">
+            <item.icon className="w-4 h-4" />
+            <span>{item.name}</span>
+          </div>
+          {activeItem === item.name && (
+            <span
+              style={{
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                position: 'absolute',
+                borderRadius: '9999px',
+                backgroundColor: 'hsl(var(--primary))',
+                zIndex: 0,
+              }}
+              className="animate-in fade-in-0"
+            />
+          )}
+        </Link>
+      ))}
+    </nav>
+  );
+}
