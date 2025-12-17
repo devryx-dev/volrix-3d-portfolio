@@ -36,7 +36,7 @@ export function AnimeNavBarDemo() {
   return (
     <ElectricBorder
       color="#6F42C1"
-      chaos={1}
+      chaos={0.125}
       speed={1}
       thickness={1}
       style={{
