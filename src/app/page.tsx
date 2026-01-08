@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
+import { AnimatedCubes } from '@/components/blocks/animated-cubes';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -151,7 +152,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
   return (
     <section
       ref={ref}
-      className="relative bg-gradient-to-b from-[#121214] to-background py-20 md:py-32 px-4"
+      className="relative bg-gradient-to-b from-[#121214] to-background py-20 md:py-32 px-4 overflow-hidden"
     >
       <div className="container mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="space-y-6 text-center md:text-left">
@@ -186,7 +187,9 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
             ))}
           </div>
         </div>
-        <div></div>
+        <div className="relative flex items-center justify-center h-full min-h-[300px] md:min-h-0">
+          <AnimatedCubes />
+        </div>
       </div>
     </section>
   );
