@@ -186,19 +186,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
             ))}
           </div>
         </div>
-        <div className="relative flex justify-center items-center h-96 md:h-[28rem]">
-          <div
-            className="w-96 h-96 md:w-[28rem] md:h-[28rem] animate-[float_4s_ease-in-out_infinite]"
-            style={{ animationDelay: '1s' }}
-          >
-            <img
-              src="https://i.postimg.cc/BnQ8yPk9/Gemini-Generated-Image-xs4dcbxs4dcbxs4d-(1).png"
-              alt="Avatar"
-              data-ai-hint="futuristic avatar"
-              className="w-full h-full object-cover rounded-full"
-            />
-          </div>
-        </div>
+        <div></div>
       </div>
     </section>
   );
@@ -338,7 +326,7 @@ const TimelineSection = () => {
               <TimelineItem
                 key={index}
                 milestone={milestone}
-                isLeft={index % 2 === 0}
+                isLeft={index % 2 !== 0}
               />
             ))}
           </div>
@@ -379,7 +367,8 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
       ref={itemRef}
       className={cn(
         'relative group md:w-1/2',
-        isLeft ? 'self-start pr-8 text-right' : 'self-end pl-8 text-left',
+        isLeft ? 'md:self-start md:pr-8 md:text-right' : 'md:self-end md:pl-8 md:text-left',
+        'self-start pl-8 text-left', // Mobile override
         'transition-all duration-700 ease-out',
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
@@ -387,8 +376,8 @@ const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }
       {/* Connector Dot */}
       <div className={cn(
         "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
-        isLeft ? 'right-0 -mr-2' : 'left-0 -ml-2',
-        'left-0 -ml-2 md:left-auto md:ml-0', // Mobile override
+        isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
+        'left-0 -ml-2', // Mobile override
         'group-hover:scale-125'
       )} />
 
