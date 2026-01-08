@@ -17,6 +17,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
 import { AnimatedCubes } from '@/components/blocks/animated-cubes';
+import ElectricBorder from '@/components/ui/electric-border';
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -255,18 +256,30 @@ const StatCard = ({ stat }: { stat: { number: number; label: string; icon: React
     <div
       ref={ref}
       className={cn(
-        'relative p-8 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 text-center transition-all duration-500 ease-out',
-        'hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50',
+        'relative text-center transition-all duration-500 ease-out',
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       )}
     >
-      <div className="relative z-10">
-        <p className="font-headline text-6xl font-bold text-primary mb-2">
-          <AnimatedCounter end={stat.number} />+
-        </p>
-        <p className="text-foreground/70">{stat.label}</p>
-      </div>
-       <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0" />
+      <ElectricBorder
+        color="hsl(var(--primary))"
+        chaos={2}
+        speed={0.5}
+        thickness={1.5}
+        className="transition-all duration-300 hover:scale-105"
+        style={{
+          borderRadius: '0.5rem',
+        }}
+      >
+        <div className="p-8 bg-card/30 backdrop-blur-sm rounded-lg">
+          <div className="relative z-10">
+            <p className="font-headline text-6xl font-bold text-primary mb-2">
+              <AnimatedCounter end={stat.number} />+
+            </p>
+            <p className="text-foreground/70">{stat.label}</p>
+          </div>
+          <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0" />
+        </div>
+      </ElectricBorder>
     </div>
   );
 };
