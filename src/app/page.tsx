@@ -5,7 +5,7 @@ import React,
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, BrainCircuit, PencilRuler, BotMessageSquare } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +23,7 @@ const PageContent = memo(() => {
     'https://prod.spline.design/PyzDhpQ9E5f1E3MT/scene.splinecode';
   
   const aboutSectionRef = useRef<HTMLDivElement>(null);
+  const [activeTag, setActiveTag] = useState<string | null>(null);
 
   const handleScrollDown = () => {
     aboutSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -134,8 +135,8 @@ const PageContent = memo(() => {
         </button>
       </div>
       <AboutSection ref={aboutSectionRef} />
-      <StatsSection />
-      <TimelineSection />
+      <StatsSection activeTag={activeTag} setActiveTag={setActiveTag} />
+      <GrowthTimelineSection activeTag={activeTag} />
     </>
   );
 });
@@ -221,184 +222,228 @@ const AnimatedCounter = ({ end, duration = 2 }: { end: number; duration?: number
   return <span ref={ref}>{count}</span>;
 };
 
-const StatsSection = () => {
-  const stats = [
-    { number: 6, label: 'Years of Experience', icon: Award },
-    { number: 42, label: 'Projects Completed', icon: GitFork },
-    { number: 30, label: 'Happy Clients', icon: Smile },
-    { number: 99, label: 'Five Star Reviews', icon: Star },
-  ];
+const stats = [
+    { number: 3, label: 'Years Learning', icon: BrainCircuit, tag: 'learning' },
+    { number: 5, label: 'Projects Built', icon: Rocket, tag: 'projects' },
+    { number: 10, label: 'APIs & Logic', icon: GitFork, tag: 'backend' },
+    { number: 8, label: 'Experiments & 3D', icon: BotMessageSquare, tag: 'experiments' },
+];
 
-  return (
-    <section className="bg-background py-20 md:py-24 px-4">
-      <div className="container mx-auto">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
-          By The <span className="text-primary">Numbers</span>
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
-            <StatCard key={index} stat={stat} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const StatCard = ({ stat }: { stat: { number: number; label: string; icon: React.ElementType } }) => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        'relative text-center p-8 bg-card/30 backdrop-blur-sm rounded-lg border border-primary/20 transition-all duration-500 ease-out group',
-        'hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50',
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      )}
-    >
-        <div className="relative z-10">
-          <p className="font-headline text-6xl font-bold text-primary mb-2">
-            <AnimatedCounter end={stat.number} />+
-          </p>
-          <p className="text-foreground/70">{stat.label}</p>
-        </div>
-        <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0 transition-opacity duration-300 group-hover:opacity-20" />
-    </div>
-  );
-};
-
-
-const TimelineSection = () => {
-  const milestones = [
-    { year: '2018', title: 'Started Coding', description: 'Began my journey with HTML & CSS, building my first static websites.', icon: CodeXml },
-    { year: '2020', title: 'First Freelance Project', description: 'Delivered a responsive business website, gaining real-world experience.', icon: Briefcase },
-    { year: '2021', title: 'Learned React & 3D', description: 'Dived into React and started experimenting with Three.js & R3F.', icon: Lightbulb },
-    { year: '2023', title: 'Built Interactive Portfolios', description: 'Focused on creating immersive, animated portfolio websites.', icon: Rocket },
-    { year: '2024', title: 'Launched Main Portfolio', description: 'Showcasing my skills in creative development and motion design.', icon: Award },
-  ];
-
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const timeline = timelineRef.current;
-      if (timeline) {
-        const { top, height } = timeline.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        
-        const start = windowHeight;
-        const end = -height;
-        
-        const progress = Math.max(0, Math.min(1, (start - top) / (start - end)));
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); 
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <section className="bg-background py-20 md:py-32 px-4">
-      <div className="container mx-auto">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-24">
-          My <span className="text-primary">Journey</span>
-        </h2>
-        <div ref={timelineRef} className="relative w-full max-w-4xl mx-auto">
-          {/* Central Line */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 w-1 h-full bg-border/30">
-            <div
-              className="w-full bg-primary transition-all duration-100 ease-linear"
-              style={{ 
-                height: `${scrollProgress * 100}%`,
-                boxShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'
-              }}
-            />
-          </div>
-
-          {/* Milestone Items */}
-          <div className="relative flex flex-col gap-y-16">
-            {milestones.map((milestone, index) => (
-              <TimelineItem
-                key={index}
-                milestone={milestone}
-                isLeft={index % 2 !== 0}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const TimelineItem = ({ milestone, isLeft }: { milestone: any; isLeft: boolean }) => {
-  const itemRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
+const StatsSection = ({ activeTag, setActiveTag }: { activeTag: string | null; setActiveTag: (tag: string | null) => void }) => {
+    const handleStatClick = (tag: string) => {
+        if (activeTag === tag) {
+            setActiveTag(null); // Deselect if already active
+        } else {
+            setActiveTag(tag);
         }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (itemRef.current) {
-      observer.observe(itemRef.current);
-    }
-
-    return () => {
-      if (itemRef.current) {
-        observer.unobserve(itemRef.current);
-      }
     };
-  }, []);
+    
+    return (
+        <section className="bg-background py-20 md:py-24 px-4">
+            <div className="container mx-auto">
+                <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
+                    My Journey, by the <span className="text-primary">Numbers</span>
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {stats.map((stat, index) => (
+                        <StatCard 
+                            key={index} 
+                            stat={stat} 
+                            isActive={activeTag === stat.tag} 
+                            onClick={() => handleStatClick(stat.tag)}
+                        />
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
 
-  return (
-    <div
-      ref={itemRef}
-      className={cn(
-        'relative group md:w-1/2',
-        isLeft ? 'md:self-start md:pr-8 md:text-right' : 'md:self-end md:pl-8 md:text-left',
-        'self-start pl-8 text-left', // Mobile override
-        'transition-all duration-700 ease-out',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      )}
-    >
-      {/* Connector Dot */}
-      <div className={cn(
-        "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
-        isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
-        'left-0 -ml-2', // Mobile override
-        'group-hover:scale-125'
-      )} />
+const StatCard = ({ stat, isActive, onClick }: { stat: any; isActive: boolean; onClick: () => void }) => {
+    const { ref, inView } = useInView({
+        triggerOnce: true,
+        threshold: 0.1,
+    });
 
-      {/* Card */}
-      <div className={cn(
-          "w-full p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 transition-all duration-300",
-          "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50",
-           isLeft ? 'md:text-right' : 'md:text-left', 'text-left' // Mobile override
-      )}>
-        <p className="text-sm font-bold text-primary mb-1">{milestone.year}</p>
-        <h3 className="font-headline text-2xl font-bold text-foreground">{milestone.title}</h3>
-        <p className="text-foreground/70 mt-2">{milestone.description}</p>
-        <div className={cn("absolute top-4 text-primary/50 group-hover:text-primary transition-colors", isLeft ? "left-4" : "right-4")}>
-          <milestone.icon className="w-6 h-6" />
+    return (
+        <div
+            ref={ref}
+            onClick={onClick}
+            className={cn(
+                'relative text-center p-8 bg-card/30 backdrop-blur-sm rounded-lg border border-primary/20 transition-all duration-300 ease-out group cursor-pointer',
+                'hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50',
+                isActive ? 'scale-105 shadow-primary/20 shadow-lg border-primary/50' : 'hover:scale-105',
+                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            )}
+        >
+            <div className="relative z-10">
+                <p className="font-headline text-6xl font-bold text-primary mb-2">
+                    <AnimatedCounter end={stat.number} />+
+                </p>
+                <p className="text-foreground/70">{stat.label}</p>
+            </div>
+            <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0 transition-opacity duration-300 group-hover:opacity-20" />
         </div>
-      </div>
-    </div>
-  );
+    );
+};
+
+
+const milestones = [
+  {
+    phase: '2021: The Foundation',
+    identity: 'From Consumer to Creator',
+    description: 'Started my journey with fundamental web technologies, building my first static websites and learning the core principles of design.',
+    learnings: ['Mastered HTML & CSS', 'Understood Responsive Design', 'Built First Static Sites'],
+    icon: CodeXml,
+    tags: ['learning'],
+  },
+  {
+    phase: '2022: Dynamic Logic',
+    identity: 'From Static Pages to Interactive Apps',
+    description: 'Dived into JavaScript and APIs, bringing websites to life with dynamic content and backend logic.',
+    learnings: ['Learned JavaScript Deeply', 'Consumed REST APIs', 'Managed State & Logic'],
+    icon: GitFork,
+    tags: ['learning', 'backend', 'projects'],
+  },
+  {
+    phase: '2023: The React Era',
+    identity: 'From Vanilla JS to Component-Based Architecture',
+    description: 'Embraced the React ecosystem, building complex, performant UIs with a modern component-based approach.',
+    learnings: ['Mastered React & Hooks', 'Built First Freelance Project', 'Adopted Tailwind CSS'],
+    icon: Lightbulb,
+    tags: ['learning', 'projects', 'design'],
+  },
+  {
+    phase: '2024: Entering the 3rd Dimension',
+    identity: 'From 2D Interfaces to 3D Experiences',
+    description: 'Began exploring Three.js and React Three Fiber to create immersive, interactive 3D web experiences.',
+    learnings: ['Learned Basics of Three.js', 'Created 3D Visualizations', 'Integrated 3D with UI'],
+    icon: BotMessageSquare,
+    tags: ['learning', 'experiments'],
+  },
+  {
+    phase: 'Present: Full-Stack Creativity',
+    identity: 'From Developer to Digital Craftsman',
+    description: 'Combining frontend, backend, and creative tech to build complete, story-driven digital products.',
+    learnings: ['Launched Main Portfolio', 'Building Full-Stack Apps', 'Focusing on Motion & UX'],
+    icon: Award,
+    tags: ['projects', 'backend', 'design', 'experiments'],
+  },
+];
+
+
+const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
+    const timelineRef = useRef<HTMLDivElement>(null);
+    const [scrollProgress, setScrollProgress] = useState(0);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const timeline = timelineRef.current;
+            if (timeline) {
+                const { top, height } = timeline.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const start = windowHeight;
+                const end = -height;
+                const progress = Math.max(0, Math.min(1, (start - top) / (start - end)));
+                setScrollProgress(progress);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        if (activeTag) {
+            const firstMatchingElement = document.querySelector(`[data-tags*="${activeTag}"]`);
+            firstMatchingElement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }, [activeTag]);
+
+    return (
+        <section className="bg-background py-20 md:py-32 px-4">
+            <div className="container mx-auto">
+                <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-24">
+                    My <span className="text-primary">Growth Path</span>
+                </h2>
+                <div ref={timelineRef} className="relative w-full max-w-4xl mx-auto">
+                    <div className="absolute left-1/2 -translate-x-1/2 top-0 w-1 h-full bg-border/30">
+                        <div
+                            className="w-full bg-primary transition-all duration-100 ease-linear"
+                            style={{
+                                height: `${scrollProgress * 100}%`,
+                                boxShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'
+                            }}
+                        />
+                    </div>
+                    <div className="relative flex flex-col gap-y-16">
+                        {milestones.map((milestone, index) => (
+                            <TimelineItem
+                                key={index}
+                                milestone={milestone}
+                                isLeft={index % 2 === 0}
+                                activeTag={activeTag}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+const TimelineItem = ({ milestone, isLeft, activeTag }: { milestone: any; isLeft: boolean; activeTag: string | null }) => {
+    const itemRef = useRef<HTMLDivElement>(null);
+    const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
+
+    const isFiltered = activeTag && !milestone.tags.includes(activeTag);
+
+    return (
+        <div
+            ref={ref}
+            data-tags={milestone.tags.join(' ')}
+            className={cn(
+                'relative group md:w-1/2',
+                isLeft ? 'md:self-start md:pr-8 md:text-right' : 'md:self-end md:pl-8 md:text-left',
+                'self-start pl-8 text-left', // Mobile override
+                'transition-all duration-500 ease-out',
+                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
+                isFiltered ? 'opacity-30' : 'opacity-100'
+            )}
+        >
+            <div className={cn(
+                "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
+                isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
+                'left-0 -ml-2', // Mobile override
+                !isFiltered && 'group-hover:scale-125'
+            )} />
+
+            <div className={cn(
+                "w-full p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 transition-all duration-300",
+                !isFiltered && "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50",
+                isLeft ? 'md:text-right' : 'md:text-left', 'text-left' // Mobile override
+            )}>
+                <p className="text-sm font-bold text-primary mb-1">{milestone.phase}</p>
+                <h3 className="font-headline text-2xl font-bold text-foreground">{milestone.identity}</h3>
+                <p className="text-foreground/70 mt-2 text-sm">{milestone.description}</p>
+                
+                <div className={cn(
+                    "mt-4 flex flex-wrap gap-2",
+                    isLeft ? 'md:justify-end' : 'md:justify-start',
+                    'justify-start' // Mobile override
+                )}>
+                    {milestone.learnings.map((learning: string, i: number) => (
+                        <span key={i} className="text-xs bg-primary/10 text-primary-foreground/80 px-2 py-1 rounded-full">{learning}</span>
+                    ))}
+                </div>
+
+                <div className={cn("absolute top-4 text-primary/50 group-hover:text-primary transition-colors", isLeft ? "left-4" : "right-4")}>
+                  <milestone.icon className="w-6 h-6" />
+                </div>
+            </div>
+        </div>
+    );
 };
 
 
@@ -415,3 +460,5 @@ export default function Home() {
     </PageLayout>
   );
 }
+
+    
