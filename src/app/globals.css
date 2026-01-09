@@ -16,7 +16,7 @@ body {
     --popover-foreground: 0 0% 98%;
     --primary: 258 51% 51%; /* #6F42C1 */
     --primary-foreground: 0 0% 98%;
-    --secondary: 283 100% 94%; /* #efbbff */
+    --secondary: 271 76% 53%; /* #8a2be2 */
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14.9%;
     --muted-foreground: 0 0% 63.9%;
@@ -51,7 +51,7 @@ body {
     --popover-foreground: 0 0% 98%;
     --primary: 258 51% 51%; /* #6F42C1 */
     --primary-foreground: 0 0% 98%;
-    --secondary: 283 100% 94%; /* #efbbff */
+    --secondary: 271 76% 53%; /* #8a2be2 */
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14.9%;
     --muted-foreground: 0 0% 63.9%;
@@ -291,3 +291,5 @@ body {
   font-weight: 900;
   color: hsl(var(--secondary));
 }
+
+    
