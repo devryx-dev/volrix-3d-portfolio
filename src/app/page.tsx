@@ -347,12 +347,19 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
+                // Start calculating when the top of the timeline is 80% down the viewport
                 const timelineEntry = windowHeight * 0.8;
+                
+                // End calculation when the bottom of the timeline hits the top of the viewport
                 const timelineExit = -height;
+                
+                // The total distance over which the progress should go from 0 to 1
                 const totalScrollableHeight = timelineEntry - timelineExit;
                 
+                // Current scroll position relative to the start point
                 const currentScroll = timelineEntry - top;
                 
+                // Calculate progress, clamped between 0 and 1
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
 
                 setScrollProgress(progress);
@@ -360,7 +367,7 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
+        handleScroll(); // Initial calculation
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -479,35 +486,9 @@ const projects = [
     date: 'JUL',
     day: '15'
   },
-  {
-    id: 'proj-2',
-    phaseId: 'phase-2024',
-    title: 'Immersive 3D Product Configurator',
-    summary: 'A web-based 3D tool allowing users to customize and view products in augmented reality.',
-    problem: 'A furniture company wanted to bridge the gap between online browsing and in-store experience.',
-    approach: [
-      'Utilized React Three Fiber for efficient 3D rendering.',
-      'Implemented WebXR for the augmented reality viewing mode.',
-      'Built a custom backend to manage 3D models and textures.',
-    ],
-    result: 'Increased online conversion rates by 35% and was featured in a major design publication.',
-    tech: ['React Three Fiber', 'Three.js', 'WebXR', 'Blender'],
-    links: { live: '#', github: '#' },
-    image: '/project2.jpg',
-    date: 'OCT',
-    day: '2'
-  },
 ];
 
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
-
-  const handleMouseEnter = (phaseId: string) => {
-    setHighlightedPhaseId(phaseId);
-  };
-
-  const handleMouseLeave = () => {
-    setHighlightedPhaseId(null);
-  };
   
   return (
     <section className="bg-[#121214] py-20 md:py-32 px-4">
@@ -519,8 +500,8 @@ const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhas
           {projects.map(project => (
             <div
               key={project.id}
-              onMouseEnter={() => handleMouseEnter(project.phaseId)}
-              onMouseLeave={handleMouseLeave}
+              onMouseEnter={() => setHighlightedPhaseId(project.phaseId)}
+              onMouseLeave={() => setHighlightedPhaseId(null)}
             >
               <ThreeDCard 
                 project={project}
