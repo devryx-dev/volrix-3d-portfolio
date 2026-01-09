@@ -486,6 +486,60 @@ const projects = [
     date: 'JUL',
     day: '15'
   },
+  {
+    id: 'proj-2',
+    phaseId: 'phase-2023',
+    title: 'Interactive Data Dashboard',
+    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
+    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    approach: [
+      'Designed a modular component system for reusable charts.',
+      'Integrated a WebSocket API for live data updates.',
+      'Focused on performance optimization to handle large datasets smoothly.',
+    ],
+    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
+    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
+    links: { live: '#', github: '#' },
+    image: '/project1.jpg',
+    date: 'JUL',
+    day: '15'
+  },
+  {
+    id: 'proj-3',
+    phaseId: 'phase-2023',
+    title: 'Interactive Data Dashboard',
+    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
+    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    approach: [
+      'Designed a modular component system for reusable charts.',
+      'Integrated a WebSocket API for live data updates.',
+      'Focused on performance optimization to handle large datasets smoothly.',
+    ],
+    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
+    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
+    links: { live: '#', github: '#' },
+    image: '/project1.jpg',
+    date: 'JUL',
+    day: '15'
+  },
+  {
+    id: 'proj-4',
+    phaseId: 'phase-2023',
+    title: 'Interactive Data Dashboard',
+    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
+    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    approach: [
+      'Designed a modular component system for reusable charts.',
+      'Integrated a WebSocket API for live data updates.',
+      'Focused on performance optimization to handle large datasets smoothly.',
+    ],
+    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
+    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
+    links: { live: '#', github: '#' },
+    image: '/project1.jpg',
+    date: 'JUL',
+    day: '15'
+  },
 ];
 
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
