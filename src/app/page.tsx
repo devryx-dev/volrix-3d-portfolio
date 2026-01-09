@@ -334,14 +334,18 @@ const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
             if (timeline) {
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
-                const start = windowHeight;
-                const end = -height;
-                const progress = Math.max(0, Math.min(1, (start - top) / (start - end)));
+                // Calculate the total scrollable distance for the animation.
+                // It starts when the top of the element hits the bottom of the viewport
+                // and ends when the bottom of the element hits the top of the viewport.
+                const totalScrollableHeight = windowHeight + height;
+                // Calculate the current progress based on the element's top position
+                const currentScroll = windowHeight - top;
+                const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
                 setScrollProgress(progress);
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
