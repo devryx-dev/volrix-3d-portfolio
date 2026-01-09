@@ -290,7 +290,7 @@ const StatCard = ({ stat, isActive, onClick }: { stat: any; isActive: boolean; o
 
 const milestones = [
   {
-    phase: '2021: The Foundation',
+    phase: '2022: The Foundation',
     identity: 'From Consumer to Creator',
     description: 'Started my journey with fundamental web technologies, building my first static websites and learning the core principles of design.',
     learnings: ['Mastered HTML & CSS', 'Understood Responsive Design', 'Built First Static Sites'],
@@ -298,23 +298,15 @@ const milestones = [
     tags: ['learning'],
   },
   {
-    phase: '2022: Dynamic Logic',
+    phase: '2023: Dynamic Logic & React',
     identity: 'From Static Pages to Interactive Apps',
-    description: 'Dived into JavaScript and APIs, bringing websites to life with dynamic content and backend logic.',
-    learnings: ['Learned JavaScript Deeply', 'Consumed REST APIs', 'Managed State & Logic'],
+    description: 'Dived into JavaScript and React, bringing websites to life with dynamic content and backend logic.',
+    learnings: ['Learned JavaScript Deeply', 'Mastered React & Hooks', 'Consumed REST APIs'],
     icon: GitFork,
     tags: ['learning', 'backend', 'projects'],
   },
   {
-    phase: '2023: The React Era',
-    identity: 'From Vanilla JS to Component-Based Architecture',
-    description: 'Embraced the React ecosystem, building complex, performant UIs with a modern component-based approach.',
-    learnings: ['Mastered React & Hooks', 'Built First Freelance Project', 'Adopted Tailwind CSS'],
-    icon: Lightbulb,
-    tags: ['learning', 'projects', 'design'],
-  },
-  {
-    phase: '2024: Entering the 3rd Dimension',
+    phase: '2024: The 3rd Dimension',
     identity: 'From 2D Interfaces to 3D Experiences',
     description: 'Began exploring Three.js and React Three Fiber to create immersive, interactive 3D web experiences.',
     learnings: ['Learned Basics of Three.js', 'Created 3D Visualizations', 'Integrated 3D with UI'],
@@ -460,5 +452,3 @@ export default function Home() {
     </PageLayout>
   );
 }
-
-    
