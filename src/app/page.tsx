@@ -5,7 +5,7 @@ import React,
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, BrainCircuit, PencilRuler, BotMessageSquare, Github, ExternalLink } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Github, ExternalLink, BrainCircuit, Rocket, GitFork, BotMessageSquare, CodeXml, Award } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,12 +17,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
 import { AnimatedCubes } from '@/components/blocks/animated-cubes';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ThreeDCard } from '@/components/ui/three-d-card';
 
 
 const PageContent = memo(() => {
@@ -39,7 +35,7 @@ const PageContent = memo(() => {
 
   return (
     <>
-      <div id="home" className="relative w-screen h-screen overflow-hidden bg-black">
+      <div id="home" className="relative w-screen h-screen overflow-hidden bg-background">
         <div className="absolute top-4 left-4 z-20">
           <h1 className="font-headline text-sm text-primary">
             <span className="text-primary">𝕍𝕆𝕃ℝ𝕀𝕏</span>
@@ -162,7 +158,8 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
   return (
     <section
       ref={ref}
-      className="relative bg-gradient-to-b from-[#121214] to-background py-20 md:py-32 px-4 overflow-hidden"
+      id="about"
+      className="relative bg-gradient-to-b from-background to-[#121214] py-20 md:py-32 px-4 overflow-hidden"
     >
       <div className="container mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="space-y-6 text-center md:text-left">
@@ -240,23 +237,19 @@ const stats = [
 
 const StatsSection = ({ activeTag, setActiveTag }: { activeTag: string | null; setActiveTag: (tag: string | null) => void }) => {
     const handleStatClick = (tag: string) => {
-        if (activeTag === tag) {
-            setActiveTag(null); // Deselect if already active
-        } else {
-            setActiveTag(tag);
-        }
+        setActiveTag(activeTag === tag ? null : tag);
     };
     
     return (
-        <section className="bg-background py-20 md:py-24 px-4">
+        <section className="bg-[#121214] py-20 md:py-24 px-4">
             <div className="container mx-auto">
                 <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
                     My Journey, by the <span className="text-primary">Numbers</span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {stats.map((stat, index) => (
+                    {stats.map((stat) => (
                         <StatCard 
-                            key={index} 
+                            key={stat.tag} 
                             stat={stat} 
                             isActive={activeTag === stat.tag} 
                             onClick={() => handleStatClick(stat.tag)}
@@ -279,23 +272,29 @@ const StatCard = ({ stat, isActive, onClick }: { stat: any; isActive: boolean; o
             ref={ref}
             onClick={onClick}
             className={cn(
-                'relative text-center p-8 bg-card/30 backdrop-blur-sm rounded-lg border border-primary/20 transition-all duration-300 ease-out group cursor-pointer',
+                'relative text-center p-8 bg-card/30 backdrop-blur-sm rounded-lg border border-transparent transition-all duration-300 ease-out group cursor-pointer overflow-hidden',
                 'hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50',
                 isActive ? 'scale-105 shadow-primary/20 shadow-lg border-primary/50' : 'hover:scale-105',
                 inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             )}
         >
+            <div className={cn(
+                "absolute -inset-px rounded-lg border border-primary/50 transition-opacity duration-300 opacity-0",
+                "group-hover:opacity-100",
+                isActive && "opacity-100"
+            )} style={{
+                animation: isActive ? 'float 3s ease-in-out infinite' : 'none'
+            }}></div>
             <div className="relative z-10">
                 <p className="font-headline text-6xl font-bold text-primary mb-2">
                     <AnimatedCounter end={stat.number} />+
                 </p>
                 <p className="text-foreground/70">{stat.label}</p>
             </div>
-            <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0 transition-opacity duration-300 group-hover:opacity-20" />
+            <stat.icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 text-primary/5 opacity-50 z-0 transition-all duration-500 group-hover:opacity-20 group-hover:scale-110" />
         </div>
     );
 };
-
 
 const milestones = [
   {
@@ -348,8 +347,12 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
-                const totalScrollableHeight = windowHeight + height - (windowHeight * 0.2); // Stop 20% from top
-                const currentScroll = windowHeight - top;
+                const timelineEntry = windowHeight * 0.8;
+                const timelineExit = -height;
+                const totalScrollableHeight = timelineEntry - timelineExit;
+                
+                const currentScroll = timelineEntry - top;
+                
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
 
                 setScrollProgress(progress);
@@ -369,7 +372,7 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
     }, [activeTag]);
 
     return (
-        <section className="bg-background py-20 md:py-32 px-4">
+        <section className="bg-[#121214] py-20 md:py-32 px-4">
             <div className="container mx-auto">
                 <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-24">
                     My <span className="text-primary">Growth Path</span>
@@ -473,6 +476,8 @@ const projects = [
     tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
     links: { live: '#', github: '#' },
     image: '/project1.jpg',
+    date: 'JUL',
+    day: '15'
   },
   {
     id: 'proj-2',
@@ -489,9 +494,10 @@ const projects = [
     tech: ['React Three Fiber', 'Three.js', 'WebXR', 'Blender'],
     links: { live: '#', github: '#' },
     image: '/project2.jpg',
+    date: 'OCT',
+    day: '2'
   },
 ];
-
 
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
@@ -507,89 +513,25 @@ const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhas
   };
   
   return (
-    <section className="bg-background py-20 md:py-32 px-4">
+    <section className="bg-[#121214] py-20 md:py-32 px-4">
       <div className="container mx-auto">
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
           Featured <span className="text-primary">Creations</span>
         </h2>
-        <div className="max-w-4xl mx-auto space-y-8">
-          <Accordion type="single" collapsible className="w-full" value={expandedProjectId || undefined} onValueChange={(value) => {
-            const project = projects.find(p => p.id === value);
-            if (project) {
-              handleToggle(project.id, project.phaseId);
-            } else if (expandedProjectId) {
-              const oldProject = projects.find(p => p.id === expandedProjectId);
-              if (oldProject) handleToggle(oldProject.id, oldProject.phaseId);
-            }
-          }}>
-            {projects.map(project => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </Accordion>
+        <div className="flex flex-wrap justify-center gap-8">
+          {projects.map(project => (
+            <ThreeDCard 
+              key={project.id} 
+              project={project}
+              isExpanded={expandedProjectId === project.id}
+              onToggle={() => handleToggle(project.id, project.phaseId)}
+            />
+          ))}
         </div>
       </div>
     </section>
   );
 };
-
-const ProjectCard = ({ project }: { project: any }) => {
-  return (
-    <AccordionItem value={project.id} className="border-b-0">
-      <AccordionTrigger className="w-full text-left bg-card/30 backdrop-blur-sm rounded-lg border border-primary/20 p-6 hover:no-underline hover:border-primary/50 transition-all duration-300 group [&[data-state=open]>div>svg]:rotate-180">
-        <div className="flex justify-between items-center w-full">
-          <div>
-            <p className="text-xs text-primary font-semibold uppercase tracking-wider">
-              Built during: {milestones.find(m => m.id === project.phaseId)?.phase}
-            </p>
-            <h3 className="font-headline text-2xl font-bold text-foreground mt-1">
-              {project.title}
-            </h3>
-            <p className="text-foreground/70 mt-2 text-sm max-w-2xl">{project.summary}</p>
-          </div>
-          <div className="p-2 rounded-full bg-background ml-4">
-            <ArrowDown className="h-5 w-5 text-primary transition-transform duration-300" />
-          </div>
-        </div>
-      </AccordionTrigger>
-      <AccordionContent className="p-6 bg-card/10 rounded-b-lg border-x border-b border-primary/20 -mt-2">
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <h4 className="font-headline font-bold text-lg text-primary">Problem</h4>
-            <p className="text-foreground/80 mt-2 text-sm">{project.problem}</p>
-            <h4 className="font-headline font-bold text-lg text-primary mt-6">Approach</h4>
-            <ul className="list-disc list-inside mt-2 space-y-1 text-sm text-foreground/80">
-              {project.approach.map((item: string, i: number) => <li key={i}>{item}</li>)}
-            </ul>
-          </div>
-          <div>
-             <h4 className="font-headline font-bold text-lg text-primary">Result</h4>
-            <p className="text-foreground/80 mt-2 text-sm">{project.result}</p>
-            <h4 className="font-headline font-bold text-lg text-primary mt-6">Tech Stack</h4>
-            <div className="flex flex-wrap gap-2 mt-2">
-              {project.tech.map((tech: string, i: number) => (
-                <span key={i} className="text-xs bg-primary/10 text-primary-foreground/80 px-2 py-1 rounded-full">{tech}</span>
-              ))}
-            </div>
-            <div className="flex gap-4 mt-6">
-               <Button asChild variant="outline" size="sm">
-                  <Link href={project.links.github} target="_blank">
-                    <Github className="mr-2 h-4 w-4" />
-                    GitHub
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="sm">
-                  <Link href={project.links.live} target="_blank">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Live Site
-                  </Link>
-                </Button>
-            </div>
-          </div>
-        </div>
-      </AccordionContent>
-    </AccordionItem>
-  );
-}
 
 
 const PageLayout = ({ children }: { children: React.ReactNode }) => (
