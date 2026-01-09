@@ -500,16 +500,13 @@ const projects = [
 ];
 
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
-  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
 
-  const handleToggle = (projectId: string, phaseId: string) => {
-    if (expandedProjectId === projectId) {
-      setExpandedProjectId(null);
-      setHighlightedPhaseId(null);
-    } else {
-      setExpandedProjectId(projectId);
-      setHighlightedPhaseId(phaseId);
-    }
+  const handleMouseEnter = (phaseId: string) => {
+    setHighlightedPhaseId(phaseId);
+  };
+
+  const handleMouseLeave = () => {
+    setHighlightedPhaseId(null);
   };
   
   return (
@@ -518,14 +515,17 @@ const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhas
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
           Featured <span className="text-primary">Creations</span>
         </h2>
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="flex flex-wrap justify-center items-center gap-8">
           {projects.map(project => (
-            <ThreeDCard 
-              key={project.id} 
-              project={project}
-              isExpanded={expandedProjectId === project.id}
-              onToggle={() => handleToggle(project.id, project.phaseId)}
-            />
+            <div
+              key={project.id}
+              onMouseEnter={() => handleMouseEnter(project.phaseId)}
+              onMouseLeave={handleMouseLeave}
+            >
+              <ThreeDCard 
+                project={project}
+              />
+            </div>
           ))}
         </div>
       </div>
