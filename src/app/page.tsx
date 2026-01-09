@@ -5,7 +5,7 @@ import React,
 import Link from 'next/link';
 import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, BrainCircuit, PencilRuler, BotMessageSquare } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, Instagram, Briefcase, Lightbulb, Rocket, Award, CodeXml, Smile, GitFork, Star, BrainCircuit, PencilRuler, BotMessageSquare, Github, ExternalLink } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +17,13 @@ import {
 import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
 import { AnimatedCubes } from '@/components/blocks/animated-cubes';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+
 
 const PageContent = memo(() => {
   const ROBOT_SCENE_URL =
@@ -24,6 +31,7 @@ const PageContent = memo(() => {
   
   const aboutSectionRef = useRef<HTMLDivElement>(null);
   const [activeTag, setActiveTag] = useState<string | null>(null);
+  const [highlightedPhaseId, setHighlightedPhaseId] = useState<string | null>(null);
 
   const handleScrollDown = () => {
     aboutSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -136,7 +144,8 @@ const PageContent = memo(() => {
       </div>
       <AboutSection ref={aboutSectionRef} />
       <StatsSection activeTag={activeTag} setActiveTag={setActiveTag} />
-      <GrowthTimelineSection activeTag={activeTag} />
+      <GrowthTimelineSection activeTag={activeTag} highlightedPhaseId={highlightedPhaseId} />
+      <FeaturedProjectsSection setHighlightedPhaseId={setHighlightedPhaseId} />
     </>
   );
 });
@@ -290,6 +299,7 @@ const StatCard = ({ stat, isActive, onClick }: { stat: any; isActive: boolean; o
 
 const milestones = [
   {
+    id: 'phase-2022',
     phase: '2022: The Foundation',
     identity: 'From Consumer to Creator',
     description: 'Started my journey with fundamental web technologies, building my first static websites and learning the core principles of design.',
@@ -298,6 +308,7 @@ const milestones = [
     tags: ['learning'],
   },
   {
+    id: 'phase-2023',
     phase: '2023: Dynamic Logic & React',
     identity: 'From Static Pages to Interactive Apps',
     description: 'Dived into JavaScript and React, bringing websites to life with dynamic content and backend logic.',
@@ -306,6 +317,7 @@ const milestones = [
     tags: ['learning', 'backend', 'projects'],
   },
   {
+    id: 'phase-2024',
     phase: '2024: The 3rd Dimension',
     identity: 'From 2D Interfaces to 3D Experiences',
     description: 'Began exploring Three.js and React Three Fiber to create immersive, interactive 3D web experiences.',
@@ -314,6 +326,7 @@ const milestones = [
     tags: ['learning', 'experiments'],
   },
   {
+    id: 'phase-present',
     phase: 'Present: Full-Stack Creativity',
     identity: 'From Developer to Digital Craftsman',
     description: 'Combining frontend, backend, and creative tech to build complete, story-driven digital products.',
@@ -324,7 +337,7 @@ const milestones = [
 ];
 
 
-const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
+const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: string | null, highlightedPhaseId: string | null }) => {
     const timelineRef = useRef<HTMLDivElement>(null);
     const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -334,13 +347,11 @@ const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
             if (timeline) {
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
-                // Calculate the total scrollable distance for the animation.
-                // It starts when the top of the element hits the bottom of the viewport
-                // and ends when the bottom of the element hits the top of the viewport.
-                const totalScrollableHeight = windowHeight + height;
-                // Calculate the current progress based on the element's top position
+                
+                const totalScrollableHeight = windowHeight + height - (windowHeight * 0.2); // Stop 20% from top
                 const currentScroll = windowHeight - top;
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
+
                 setScrollProgress(progress);
             }
         };
@@ -376,10 +387,11 @@ const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
                     <div className="relative flex flex-col gap-y-16">
                         {milestones.map((milestone, index) => (
                             <TimelineItem
-                                key={index}
+                                key={milestone.id}
                                 milestone={milestone}
                                 isLeft={index % 2 === 0}
                                 activeTag={activeTag}
+                                isHighlighted={highlightedPhaseId === milestone.id}
                             />
                         ))}
                     </div>
@@ -389,8 +401,7 @@ const GrowthTimelineSection = ({ activeTag }: { activeTag: string | null }) => {
     );
 };
 
-const TimelineItem = ({ milestone, isLeft, activeTag }: { milestone: any; isLeft: boolean; activeTag: string | null }) => {
-    const itemRef = useRef<HTMLDivElement>(null);
+const TimelineItem = ({ milestone, isLeft, activeTag, isHighlighted }: { milestone: any; isLeft: boolean; activeTag: string | null; isHighlighted: boolean; }) => {
     const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
 
     const isFiltered = activeTag && !milestone.tags.includes(activeTag);
@@ -399,25 +410,29 @@ const TimelineItem = ({ milestone, isLeft, activeTag }: { milestone: any; isLeft
         <div
             ref={ref}
             data-tags={milestone.tags.join(' ')}
+            data-phase-id={milestone.id}
             className={cn(
                 'relative group md:w-1/2',
                 isLeft ? 'md:self-start md:pr-8 md:text-right' : 'md:self-end md:pl-8 md:text-left',
                 'self-start pl-8 text-left', // Mobile override
                 'transition-all duration-500 ease-out',
                 inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
-                isFiltered ? 'opacity-30' : 'opacity-100'
+                isFiltered ? 'opacity-30' : 'opacity-100',
+                isHighlighted ? 'opacity-100 scale-105' : ''
             )}
         >
             <div className={cn(
                 "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary z-10 border-4 border-background transition-all duration-500",
                 isLeft ? 'md:right-0 md:-mr-2' : 'md:left-0 md:-ml-2',
                 'left-0 -ml-2', // Mobile override
-                !isFiltered && 'group-hover:scale-125'
+                (!isFiltered || isHighlighted) && 'group-hover:scale-125',
+                 isHighlighted && 'scale-150 shadow-lg shadow-primary/50'
             )} />
 
             <div className={cn(
                 "w-full p-6 rounded-lg bg-card/30 backdrop-blur-sm border border-primary/20 transition-all duration-300",
-                !isFiltered && "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50",
+                (!isFiltered || isHighlighted) && "hover:scale-105 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50",
+                 isHighlighted && "shadow-lg shadow-primary/20 border-primary/50",
                 isLeft ? 'md:text-right' : 'md:text-left', 'text-left' // Mobile override
             )}>
                 <p className="text-sm font-bold text-primary mb-1">{milestone.phase}</p>
@@ -441,6 +456,140 @@ const TimelineItem = ({ milestone, isLeft, activeTag }: { milestone: any; isLeft
         </div>
     );
 };
+
+const projects = [
+  {
+    id: 'proj-1',
+    phaseId: 'phase-2023',
+    title: 'Interactive Data Dashboard',
+    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
+    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    approach: [
+      'Designed a modular component system for reusable charts.',
+      'Integrated a WebSocket API for live data updates.',
+      'Focused on performance optimization to handle large datasets smoothly.',
+    ],
+    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
+    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
+    links: { live: '#', github: '#' },
+    image: '/project1.jpg',
+  },
+  {
+    id: 'proj-2',
+    phaseId: 'phase-2024',
+    title: 'Immersive 3D Product Configurator',
+    summary: 'A web-based 3D tool allowing users to customize and view products in augmented reality.',
+    problem: 'A furniture company wanted to bridge the gap between online browsing and in-store experience.',
+    approach: [
+      'Utilized React Three Fiber for efficient 3D rendering.',
+      'Implemented WebXR for the augmented reality viewing mode.',
+      'Built a custom backend to manage 3D models and textures.',
+    ],
+    result: 'Increased online conversion rates by 35% and was featured in a major design publication.',
+    tech: ['React Three Fiber', 'Three.js', 'WebXR', 'Blender'],
+    links: { live: '#', github: '#' },
+    image: '/project2.jpg',
+  },
+];
+
+
+const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
+
+  const handleToggle = (projectId: string, phaseId: string) => {
+    if (expandedProjectId === projectId) {
+      setExpandedProjectId(null);
+      setHighlightedPhaseId(null);
+    } else {
+      setExpandedProjectId(projectId);
+      setHighlightedPhaseId(phaseId);
+    }
+  };
+  
+  return (
+    <section className="bg-background py-20 md:py-32 px-4">
+      <div className="container mx-auto">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
+          Featured <span className="text-primary">Creations</span>
+        </h2>
+        <div className="max-w-4xl mx-auto space-y-8">
+          <Accordion type="single" collapsible className="w-full" value={expandedProjectId || undefined} onValueChange={(value) => {
+            const project = projects.find(p => p.id === value);
+            if (project) {
+              handleToggle(project.id, project.phaseId);
+            } else if (expandedProjectId) {
+              const oldProject = projects.find(p => p.id === expandedProjectId);
+              if (oldProject) handleToggle(oldProject.id, oldProject.phaseId);
+            }
+          }}>
+            {projects.map(project => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </Accordion>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ProjectCard = ({ project }: { project: any }) => {
+  return (
+    <AccordionItem value={project.id} className="border-b-0">
+      <AccordionTrigger className="w-full text-left bg-card/30 backdrop-blur-sm rounded-lg border border-primary/20 p-6 hover:no-underline hover:border-primary/50 transition-all duration-300 group [&[data-state=open]>div>svg]:rotate-180">
+        <div className="flex justify-between items-center w-full">
+          <div>
+            <p className="text-xs text-primary font-semibold uppercase tracking-wider">
+              Built during: {milestones.find(m => m.id === project.phaseId)?.phase}
+            </p>
+            <h3 className="font-headline text-2xl font-bold text-foreground mt-1">
+              {project.title}
+            </h3>
+            <p className="text-foreground/70 mt-2 text-sm max-w-2xl">{project.summary}</p>
+          </div>
+          <div className="p-2 rounded-full bg-background ml-4">
+            <ArrowDown className="h-5 w-5 text-primary transition-transform duration-300" />
+          </div>
+        </div>
+      </AccordionTrigger>
+      <AccordionContent className="p-6 bg-card/10 rounded-b-lg border-x border-b border-primary/20 -mt-2">
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h4 className="font-headline font-bold text-lg text-primary">Problem</h4>
+            <p className="text-foreground/80 mt-2 text-sm">{project.problem}</p>
+            <h4 className="font-headline font-bold text-lg text-primary mt-6">Approach</h4>
+            <ul className="list-disc list-inside mt-2 space-y-1 text-sm text-foreground/80">
+              {project.approach.map((item: string, i: number) => <li key={i}>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+             <h4 className="font-headline font-bold text-lg text-primary">Result</h4>
+            <p className="text-foreground/80 mt-2 text-sm">{project.result}</p>
+            <h4 className="font-headline font-bold text-lg text-primary mt-6">Tech Stack</h4>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {project.tech.map((tech: string, i: number) => (
+                <span key={i} className="text-xs bg-primary/10 text-primary-foreground/80 px-2 py-1 rounded-full">{tech}</span>
+              ))}
+            </div>
+            <div className="flex gap-4 mt-6">
+               <Button asChild variant="outline" size="sm">
+                  <Link href={project.links.github} target="_blank">
+                    <Github className="mr-2 h-4 w-4" />
+                    GitHub
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link href={project.links.live} target="_blank">
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    Live Site
+                  </Link>
+                </Button>
+            </div>
+          </div>
+        </div>
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
 
 
 const PageLayout = ({ children }: { children: React.ReactNode }) => (
