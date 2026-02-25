@@ -321,10 +321,14 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
+                // Start calculating progress when the top of the timeline is 80% from the top of the viewport
                 const timelineEntry = windowHeight * 0.8;
-                const timelineExit = -height;
-                const totalScrollableHeight = timelineEntry - timelineExit;
+                // End calculating when the bottom of the timeline hits the top of the viewport
+                const timelineExit = 0;
+                
+                const totalScrollableHeight = timelineEntry - timelineExit + height;
                 const currentScroll = timelineEntry - top;
+
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
 
                 setScrollProgress(progress);
@@ -436,35 +440,35 @@ const projects = [
   {
     id: 'proj-1',
     phaseId: 'phase-2023',
-    title: 'Interactive Data Dashboard',
-    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
-    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    title: 'SyllabiQ',
+    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
+    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
     approach: [
-      'Designed a modular component system for reusable charts.',
-      'Integrated a WebSocket API for live data updates.',
-      'Focused on performance optimization to handle large datasets smoothly.',
+      'Leveraged generative AI to create course content, objectives, and schedules.',
+      'Built a user-friendly interface with Next.js for a seamless editing experience.',
+      'Focused on a modular design to allow easy template customization.',
     ],
-    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
-    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
-    links: { live: '#', github: '#' },
+    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
+    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
+    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
   },
-  {
+    {
     id: 'proj-2',
     phaseId: 'phase-2023',
-    title: 'Interactive Data Dashboard',
-    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
-    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    title: 'SyllabiQ',
+    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
+    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
     approach: [
-      'Designed a modular component system for reusable charts.',
-      'Integrated a WebSocket API for live data updates.',
-      'Focused on performance optimization to handle large datasets smoothly.',
+      'Leveraged generative AI to create course content, objectives, and schedules.',
+      'Built a user-friendly interface with Next.js for a seamless editing experience.',
+      'Focused on a modular design to allow easy template customization.',
     ],
-    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
-    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
-    links: { live: '#', github: '#' },
+    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
+    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
+    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
@@ -472,17 +476,17 @@ const projects = [
   {
     id: 'proj-3',
     phaseId: 'phase-2023',
-    title: 'Interactive Data Dashboard',
-    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
-    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    title: 'SyllabiQ',
+    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
+    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
     approach: [
-      'Designed a modular component system for reusable charts.',
-      'Integrated a WebSocket API for live data updates.',
-      'Focused on performance optimization to handle large datasets smoothly.',
+      'Leveraged generative AI to create course content, objectives, and schedules.',
+      'Built a user-friendly interface with Next.js for a seamless editing experience.',
+      'Focused on a modular design to allow easy template customization.',
     ],
-    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
-    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
-    links: { live: '#', github: '#' },
+    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
+    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
+    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
@@ -490,17 +494,17 @@ const projects = [
   {
     id: 'proj-4',
     phaseId: 'phase-2023',
-    title: 'Interactive Data Dashboard',
-    summary: 'A real-time data visualization platform for a fintech startup, built with React and D3.',
-    problem: 'Clients needed a way to instantly understand complex financial data streams.',
+    title: 'SyllabiQ',
+    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
+    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
     approach: [
-      'Designed a modular component system for reusable charts.',
-      'Integrated a WebSocket API for live data updates.',
-      'Focused on performance optimization to handle large datasets smoothly.',
+      'Leveraged generative AI to create course content, objectives, and schedules.',
+      'Built a user-friendly interface with Next.js for a seamless editing experience.',
+      'Focused on a modular design to allow easy template customization.',
     ],
-    result: 'Reduced time-to-insight for clients by 60% and received praise for the intuitive UI.',
-    tech: ['React', 'D3.js', 'TypeScript', 'Node.js'],
-    links: { live: '#', github: '#' },
+    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
+    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
+    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
