@@ -1,7 +1,9 @@
 'use client';
 
-import { Suspense, lazy, memo } from 'react';
-const Spline = lazy(() => import('@splinetool/react-spline'));
+import { Suspense, memo } from 'react';
+import dynamic from 'next/dynamic';
+
+const Spline = dynamic(() => import('@splinetool/react-spline'), { ssr: false });
 
 interface InteractiveRobotSplineProps {
   scene: string;
