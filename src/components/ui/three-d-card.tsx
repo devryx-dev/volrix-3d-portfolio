@@ -11,10 +11,14 @@ export const ThreeDCard = ({ project }: { project: any }) => {
           <p className="project-card-content">
             {project.summary}
           </p>
-
-          <Link href={project.links.live} target="_blank" className="project-card-see-more">
-            Live Demo
-          </Link>
+          <div className="mt-4 flex gap-4">
+            <Link href={project.links.live} target="_blank" className="project-card-see-more !mt-0">
+              Live Demo
+            </Link>
+            <Link href={project.links.github} target="_blank" className="project-card-see-more !mt-0">
+              GitHub
+            </Link>
+          </div>
         </div>
         <div className="project-card-date-box">
           <span className="month">{project.date}</span>
