@@ -104,32 +104,6 @@ const PageContent = memo(() => {
           </div>
         </div>
 
-        <div className="absolute bottom-10 right-10 z-20 ">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="link"
-                  className="text-primary-foreground bg-black hover:bg-primary transition-colors duration-300 rounded-lg p-1 pr-2"
-                  asChild
-                >
-                  <Link
-                    href="https://www.instagram.com/volrix_0/"
-                    target="_blank"
-                    aria-label="Follow me on Instagram"
-                  >
-                    <Instagram className="h-5 w-4" />
-                    <span>Follow me</span>
-                  </Link>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Follow me on Instagram</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </div>
-
         <button
           onClick={handleScrollDown}
           className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-foreground/60 animate-bounce hover:text-primary transition-colors"
@@ -347,19 +321,10 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
-                // Start calculating when the top of the timeline is 80% down the viewport
                 const timelineEntry = windowHeight * 0.8;
-                
-                // End calculation when the bottom of the timeline hits the top of the viewport
                 const timelineExit = -height;
-                
-                // The total distance over which the progress should go from 0 to 1
                 const totalScrollableHeight = timelineEntry - timelineExit;
-                
-                // Current scroll position relative to the start point
                 const currentScroll = timelineEntry - top;
-                
-                // Calculate progress, clamped between 0 and 1
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
 
                 setScrollProgress(progress);
@@ -367,7 +332,7 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll(); // Initial calculation
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
