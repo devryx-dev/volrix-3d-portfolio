@@ -321,9 +321,7 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
-                // Start calculating progress when the top of the timeline is 80% from the top of the viewport
                 const timelineEntry = windowHeight * 0.8;
-                // End calculating when the bottom of the timeline hits the top of the viewport
                 const timelineExit = 0;
                 
                 const totalScrollableHeight = timelineEntry - timelineExit + height;
@@ -452,8 +450,8 @@ const projects = [
     tech: ['Next.js', 'React', 'AI', 'Tailwind'],
     links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
     image: '/project1.jpg',
-    date: 'JUL',
-    day: '15'
+    date: 'JAN',
+    day: '21'
   },
     {
     id: 'proj-2',
