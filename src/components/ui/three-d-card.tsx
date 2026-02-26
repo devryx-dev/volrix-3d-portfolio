@@ -21,8 +21,9 @@ export const ThreeDCard = ({ project }: { project: any }) => {
           </div>
         </div>
         <div className="project-card-date-box">
-          <span className="month">{project.date}</span>
-          <span className="date">{project.day}</span>
+          <span className="date" style={{ fontSize: '28px', lineHeight: '40px' }}>
+            &lt;/&gt;
+          </span>
         </div>
       </div>
     </div>
