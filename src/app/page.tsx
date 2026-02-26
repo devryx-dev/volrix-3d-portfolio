@@ -20,6 +20,7 @@ import { AnimatedCubes } from '@/components/blocks/animated-cubes';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ThreeDCard } from '@/components/ui/three-d-card';
 import { SkillsSection } from '@/components/blocks/skills-section';
+import { ResumeSection } from '@/components/blocks/ResumeSection';
 
 const InteractiveRobotSpline = dynamic(() => import('@/components/blocks/interactive-3d-robot').then(mod => mod.InteractiveRobotSpline), {
   ssr: false,
@@ -123,6 +124,7 @@ const PageContent = memo(() => {
       <GrowthTimelineSection activeTag={activeTag} highlightedPhaseId={highlightedPhaseId} />
       <FeaturedProjectsSection setHighlightedPhaseId={setHighlightedPhaseId} />
       <SkillsSection />
+      <ResumeSection />
     </>
   );
 });
