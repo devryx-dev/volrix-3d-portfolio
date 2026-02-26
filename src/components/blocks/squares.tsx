@@ -12,6 +12,7 @@ interface SquaresProps {
   hoverFillColor?: string;
 }
 
+// A simple class to manage the state of each logical square in the grid.
 class Square {
   x: number;
   y: number;
@@ -25,6 +26,7 @@ class Square {
     this.isHovered = false;
   }
 
+  // Draws the square on the canvas context at a given offset.
   draw(
     ctx: CanvasRenderingContext2D,
     offsetX: number,
@@ -62,9 +64,10 @@ export const Squares: React.FC<SquaresProps> = ({
   const mousePosRef = useRef<{ x: number; y: number } | null>(null);
   const offsetRef = useRef({ x: 0, y: 0 });
 
+  // Initializes the grid of Square objects based on canvas dimensions.
   const createGrid = useCallback((width: number, height: number) => {
     const newSquares: Square[][] = [];
-    const cols = Math.ceil(width / squareSize) + 2;
+    const cols = Math.ceil(width / squareSize) + 2; // +2 for seamless looping
     const rows = Math.ceil(height / squareSize) + 2;
 
     for (let i = 0; i < rows; i++) {
@@ -81,18 +84,20 @@ export const Squares: React.FC<SquaresProps> = ({
   }, [squareSize]);
 
 
+  // The core drawing function, called on every animation frame.
   const draw = useCallback((ctx: CanvasRenderingContext2D, width: number, height: number) => {
     ctx.clearRect(0, 0, width, height);
 
+    // Update and loop the animation offset.
     offsetRef.current.x += speed;
     offsetRef.current.y += speed;
-
     if (offsetRef.current.x > squareSize) offsetRef.current.x -= squareSize;
     if (offsetRef.current.y > squareSize) offsetRef.current.y -= squareSize;
     
     const globalOffsetX = offsetRef.current.x;
     const globalOffsetY = offsetRef.current.y;
 
+    // Iterate through squares, check for hover, and draw them.
     squaresRef.current.forEach(row => {
       row.forEach(square => {
         square.isHovered = false;
@@ -115,7 +120,7 @@ export const Squares: React.FC<SquaresProps> = ({
 
   }, [speed, squareSize, borderColor, hoverFillColor]);
 
-
+  // The animation loop runner.
   const animate = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -126,10 +131,13 @@ export const Squares: React.FC<SquaresProps> = ({
     animationFrameId.current = requestAnimationFrame(animate);
   }, [draw]);
 
+
+  // Effect to set up canvas, listeners, and cleanup.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Handles resizing of the canvas, respecting device pixel ratio.
     const handleResize = () => {
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
@@ -142,6 +150,7 @@ export const Squares: React.FC<SquaresProps> = ({
         createGrid(rect.width, rect.height);
     };
 
+    // Tracks mouse position relative to the canvas.
     const handleMouseMove = (e: MouseEvent) => {
         if(canvasRef.current){
             const rect = canvasRef.current.getBoundingClientRect();
@@ -152,6 +161,7 @@ export const Squares: React.FC<SquaresProps> = ({
         }
     };
     
+    // Resets mouse position when it leaves the window.
     const handleMouseLeave = () => {
         mousePosRef.current = null;
     }
@@ -163,6 +173,7 @@ export const Squares: React.FC<SquaresProps> = ({
 
     animationFrameId.current = requestAnimationFrame(animate);
 
+    // Cleanup function to remove listeners.
     return () => {
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
