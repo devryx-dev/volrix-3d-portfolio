@@ -320,11 +320,13 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
             if (timeline) {
                 const { top, height } = timeline.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
-                
+
+                // Start tracking when the top of the timeline is 80% from the top of the viewport
                 const timelineEntry = windowHeight * 0.8;
-                const timelineExit = 0;
+                // Stop tracking when the bottom of the timeline is at the top of the viewport
+                const timelineExit = -height;
                 
-                const totalScrollableHeight = timelineEntry - timelineExit + height;
+                const totalScrollableHeight = timelineEntry - timelineExit;
                 const currentScroll = timelineEntry - top;
 
                 const progress = Math.max(0, Math.min(1, currentScroll / totalScrollableHeight));
@@ -453,20 +455,20 @@ const projects = [
     date: 'JAN',
     day: '21'
   },
-    {
+  {
     id: 'proj-2',
-    phaseId: 'phase-2023',
-    title: 'SyllabiQ',
-    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
-    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
+    phaseId: 'phase-2024',
+    title: '3D Space Editor',
+    summary: 'An interactive 3D editor to design and customize your own space using Three.js.',
+    problem: 'Users lacked an intuitive tool to create and visualize 3D scenes directly in the browser.',
     approach: [
-      'Leveraged generative AI to create course content, objectives, and schedules.',
-      'Built a user-friendly interface with Next.js for a seamless editing experience.',
-      'Focused on a modular design to allow easy template customization.',
+      'Built with React Three Fiber for declarative 3D scene creation.',
+      'Implemented drag-and-drop functionality for adding and manipulating objects.',
+      'Created a dynamic UI to control object properties like color, scale, and position.',
     ],
-    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
-    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
-    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
+    result: 'Enabled users to create complex 3D scenes with ease, showcasing the power of web-based 3D graphics.',
+    tech: ['React', 'Three.js', 'Next.js', 'Tailwind'],
+    links: { live: 'https://3d-space-editor.netlify.app/', github: 'https://github.com/deathfire1245/3D-Space-Editor' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
