@@ -15,9 +15,11 @@ export const ThreeDCard = ({ project }: { project: any }) => {
             <Link href={project.links.live} target="_blank" className="project-card-see-more !mt-0">
               Live Demo
             </Link>
-            <Link href={project.links.github} target="_blank" className="project-card-see-more !mt-0">
-              GitHub
-            </Link>
+            {project.links.github && (
+              <Link href={project.links.github} target="_blank" className="project-card-see-more !mt-0">
+                GitHub
+              </Link>
+            )}
           </div>
         </div>
         <div className="project-card-date-box">
