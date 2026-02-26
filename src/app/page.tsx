@@ -3,7 +3,7 @@
 import React,
 { Suspense, memo, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { InteractiveRobotSpline } from '@/components/blocks/interactive-3d-robot';
+import dynamic from 'next/dynamic';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
 import { ArrowDown, Code, Brush, Layers, Instagram, Github, ExternalLink, BrainCircuit, Rocket, GitFork, BotMessageSquare, CodeXml, Award } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
@@ -19,6 +19,11 @@ import { useInView } from 'react-intersection-observer';
 import { AnimatedCubes } from '@/components/blocks/animated-cubes';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ThreeDCard } from '@/components/ui/three-d-card';
+
+const InteractiveRobotSpline = dynamic(() => import('@/components/blocks/interactive-3d-robot').then(mod => mod.InteractiveRobotSpline), {
+  ssr: false,
+  loading: () => <div className="w-full h-full flex items-center justify-center bg-background text-foreground">Loading 3D model...</div>,
+});
 
 
 const PageContent = memo(() => {
@@ -493,18 +498,18 @@ const projects = [
   },
   {
     id: 'proj-4',
-    phaseId: 'phase-2023',
-    title: 'SyllabiQ',
-    summary: 'An AI-powered platform to generate and manage academic syllabi, simplifying curriculum design for educators.',
-    problem: 'Creating detailed and compliant syllabi is time-consuming for educators and often lacks consistency.',
+    phaseId: 'phase-2024',
+    title: 'Porsche 911 Showcase-3D',
+    summary: 'A stunning, interactive 3D showcase of the Porsche 911, allowing users to explore the car from every angle.',
+    problem: 'Static images and videos fail to capture the full essence and detail of a luxury car like the Porsche 911.',
     approach: [
-      'Leveraged generative AI to create course content, objectives, and schedules.',
-      'Built a user-friendly interface with Next.js for a seamless editing experience.',
-      'Focused on a modular design to allow easy template customization.',
+      'Used high-quality 3D models to create a realistic representation of the car.',
+      'Integrated the model into a web-based viewer with smooth camera controls.',
+      'Focused on performance optimization to ensure a fluid experience on all devices.',
     ],
-    result: 'Drastically reduced the time to create a syllabus, allowing educators to focus more on teaching.',
-    tech: ['Next.js', 'React', 'AI', 'Tailwind'],
-    links: { live: 'https://syllabiq.in', github: 'https://github.com/deathfire1245/syllabiq' },
+    result: 'An immersive and engaging showcase that brings the car to life for potential buyers and enthusiasts.',
+    tech: ['Next.js', 'React', 'Spline', '3D'],
+    links: { live: 'https://classy-ejs6phom.peachworlds.com/', github: 'https://github.com/deathfire1245/' },
     image: '/project1.jpg',
     date: 'JUL',
     day: '15'
