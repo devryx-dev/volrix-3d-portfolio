@@ -117,7 +117,7 @@ export const ResumeSection = () => {
     });
 
     return (
-        <section id="resume" className="bg-background py-20 md:py-32 px-4">
+        <section id="resume" className="bg-transparent py-20 md:py-32 px-4">
             <div ref={ref} className={cn(
                 "container mx-auto flex flex-col items-center justify-center transition-all duration-1000 ease-out",
                 inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'

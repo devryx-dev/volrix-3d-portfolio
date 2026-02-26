@@ -13,7 +13,7 @@ export const ContactSection = () => {
     });
 
     return (
-        <section id="contact" className="bg-background py-20 md:py-32 px-4">
+        <section id="contact" className="bg-transparent py-20 md:py-32 px-4">
             <div
                 ref={ref}
                 className={cn(

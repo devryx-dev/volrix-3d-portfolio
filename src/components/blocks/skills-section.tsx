@@ -157,7 +157,7 @@ const SkillCategory = ({ category, categoryIndex }: { category: typeof skillsDat
 
 export const SkillsSection = () => {
   return (
-    <section id="skills" className="bg-background py-20 md:py-32 px-4">
+    <section id="skills" className="bg-transparent py-20 md:py-32 px-4">
       <div className="container mx-auto">
         <div className="mb-16 text-center">
           <h2 className="font-headline text-4xl font-bold md:text-5xl">

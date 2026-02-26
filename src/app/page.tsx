@@ -22,6 +22,7 @@ import { ThreeDCard } from '@/components/ui/three-d-card';
 import { SkillsSection } from '@/components/blocks/skills-section';
 import { ResumeSection } from '@/components/blocks/ResumeSection';
 import { ContactSection } from '@/components/blocks/ContactSection';
+import { Squares } from '@/components/blocks/squares';
 
 const InteractiveRobotSpline = dynamic(() => import('@/components/blocks/interactive-3d-robot').then(mod => mod.InteractiveRobotSpline), {
   ssr: false,
@@ -120,13 +121,15 @@ const PageContent = memo(() => {
           <ArrowDown className="h-4 w-4" />
         </button>
       </div>
-      <AboutSection ref={aboutSectionRef} />
-      <StatsSection activeTag={activeTag} setActiveTag={setActiveTag} />
-      <GrowthTimelineSection activeTag={activeTag} highlightedPhaseId={highlightedPhaseId} />
-      <FeaturedProjectsSection setHighlightedPhaseId={setHighlightedPhaseId} />
-      <SkillsSection />
-      <ResumeSection />
-      <ContactSection />
+      <Squares>
+        <AboutSection ref={aboutSectionRef} />
+        <StatsSection activeTag={activeTag} setActiveTag={setActiveTag} />
+        <GrowthTimelineSection activeTag={activeTag} highlightedPhaseId={highlightedPhaseId} />
+        <FeaturedProjectsSection setHighlightedPhaseId={setHighlightedPhaseId} />
+        <SkillsSection />
+        <ResumeSection />
+        <ContactSection />
+      </Squares>
     </>
   );
 });
@@ -144,7 +147,7 @@ const AboutSection = React.forwardRef<HTMLDivElement>((props, ref) => {
     <section
       ref={ref}
       id="about"
-      className="relative bg-gradient-to-b from-background to-[#121214] py-20 md:py-32 px-4 overflow-hidden"
+      className="relative bg-gradient-to-b from-background/90 to-background/90 py-20 md:py-32 px-4 overflow-hidden"
     >
       <div className="container mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="space-y-6 text-center md:text-left">
@@ -226,7 +229,7 @@ const StatsSection = ({ activeTag, setActiveTag }: { activeTag: string | null; s
     };
     
     return (
-        <section className="bg-[#121214] py-20 md:py-24 px-4">
+        <section className="bg-transparent py-20 md:py-24 px-4">
             <div className="container mx-auto">
                 <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
                     My Journey, by the <span className="text-primary">Numbers</span>
@@ -359,7 +362,7 @@ const GrowthTimelineSection = ({ activeTag, highlightedPhaseId }: { activeTag: s
     }, [activeTag]);
 
     return (
-        <section className="bg-[#121214] py-20 md:py-32 px-4">
+        <section className="bg-transparent py-20 md:py-32 px-4">
             <div className="container mx-auto">
                 <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-24">
                     My <span className="text-primary">Growth Path</span>
@@ -525,7 +528,7 @@ const projects = [
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
   
   return (
-    <section className="bg-[#121214] py-20 md:py-32 px-4">
+    <section className="bg-transparent py-20 md:py-32 px-4">
       <div className="container mx-auto">
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
           Featured <span className="text-primary">Creations</span>

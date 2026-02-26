@@ -1,0 +1,186 @@
+'use client';
+
+import React, { useRef, useEffect, useCallback } from 'react';
+import { cn } from '@/lib/utils';
+
+interface SquaresProps {
+  children: React.ReactNode;
+  className?: string;
+  squareSize?: number;
+  speed?: number;
+  borderColor?: string;
+  hoverFillColor?: string;
+}
+
+class Square {
+  x: number;
+  y: number;
+  size: number;
+  isHovered: boolean;
+
+  constructor(x: number, y: number, size: number) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+    this.isHovered = false;
+  }
+
+  draw(
+    ctx: CanvasRenderingContext2D,
+    offsetX: number,
+    offsetY: number,
+    borderColor: string,
+    hoverFillColor: string
+  ) {
+    ctx.beginPath();
+    const drawX = this.x + offsetX;
+    const drawY = this.y + offsetY;
+
+    ctx.rect(drawX, drawY, this.size, this.size);
+
+    if (this.isHovered) {
+      ctx.fillStyle = hoverFillColor;
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = borderColor;
+    ctx.stroke();
+  }
+}
+
+export const Squares: React.FC<SquaresProps> = ({
+  children,
+  className,
+  squareSize = 50,
+  speed = 0.5,
+  borderColor = 'hsla(var(--primary), 0.1)',
+  hoverFillColor = 'hsla(var(--primary), 0.2)',
+}) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationFrameId = useRef<number>();
+  const squaresRef = useRef<Square[][]>([]);
+  const mousePosRef = useRef<{ x: number; y: number } | null>(null);
+  const offsetRef = useRef({ x: 0, y: 0 });
+
+  const createGrid = useCallback((width: number, height: number) => {
+    const newSquares: Square[][] = [];
+    const cols = Math.ceil(width / squareSize) + 2;
+    const rows = Math.ceil(height / squareSize) + 2;
+
+    for (let i = 0; i < rows; i++) {
+      newSquares[i] = [];
+      for (let j = 0; j < cols; j++) {
+        newSquares[i][j] = new Square(
+          j * squareSize - squareSize,
+          i * squareSize - squareSize,
+          squareSize
+        );
+      }
+    }
+    squaresRef.current = newSquares;
+  }, [squareSize]);
+
+
+  const draw = useCallback((ctx: CanvasRenderingContext2D, width: number, height: number) => {
+    ctx.clearRect(0, 0, width, height);
+
+    offsetRef.current.x += speed;
+    offsetRef.current.y += speed;
+
+    if (offsetRef.current.x > squareSize) offsetRef.current.x -= squareSize;
+    if (offsetRef.current.y > squareSize) offsetRef.current.y -= squareSize;
+    
+    const globalOffsetX = offsetRef.current.x;
+    const globalOffsetY = offsetRef.current.y;
+
+    squaresRef.current.forEach(row => {
+      row.forEach(square => {
+        square.isHovered = false;
+        if (mousePosRef.current) {
+          const mouse = mousePosRef.current;
+          const sx = square.x + globalOffsetX;
+          const sy = square.y + globalOffsetY;
+          if (
+            mouse.x > sx &&
+            mouse.x < sx + square.size &&
+            mouse.y > sy &&
+            mouse.y < sy + square.size
+          ) {
+            square.isHovered = true;
+          }
+        }
+        square.draw(ctx, globalOffsetX, globalOffsetY, borderColor, hoverFillColor);
+      });
+    });
+
+  }, [speed, squareSize, borderColor, hoverFillColor]);
+
+
+  const animate = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    draw(ctx, canvas.width, canvas.height);
+    animationFrameId.current = requestAnimationFrame(animate);
+  }, [draw]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleResize = () => {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+            ctx.scale(dpr, dpr);
+        }
+        createGrid(rect.width, rect.height);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+        if(canvasRef.current){
+            const rect = canvasRef.current.getBoundingClientRect();
+            mousePosRef.current = {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+            };
+        }
+    };
+    
+    const handleMouseLeave = () => {
+        mousePosRef.current = null;
+    }
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
+
+    animationFrameId.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [createGrid, animate]);
+
+  return (
+    <div className={cn('relative w-full isolate', className)}>
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 z-0 w-full h-full opacity-50 mix-blend-lighten"
+      />
+      <div className="absolute inset-0 z-10 w-full h-full bg-[radial-gradient(ellipse_at_center,transparent_20%,hsl(var(--background)))] pointer-events-none" />
+      <div className="relative z-20">{children}</div>
+    </div>
+  );
+};
