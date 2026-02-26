@@ -1,120 +1,107 @@
 'use client';
-import React, { useState, useRef, useMemo } from 'react';
+import React from 'react';
 import { useInView } from 'react-intersection-observer';
 import { cn } from '@/lib/utils';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Code, Cuboid, Server, Wrench, ChevronDown } from 'lucide-react';
+  Code,
+  Cuboid,
+  Server,
+  Wrench,
+  Component,
+  RectangleHorizontal,
+  CodeXml,
+  Wind,
+  Box,
+  Zap,
+  BoxSelect,
+  Database,
+  ShieldCheck,
+  Layers,
+  GitFork,
+  PenTool,
+  GaugeCircle,
+} from 'lucide-react';
 
-// --- Data for the skills section ---
 const skillsData = [
   {
     category: 'FRONTEND',
     icon: Code,
     skills: [
-      { id: 'react', name: 'React', description: 'Building dynamic, component-based user interfaces with a focus on performance and maintainability.' },
-      { id: 'nextjs', name: 'Next.js', description: 'Leveraging server-side rendering and static site generation for fast, SEO-friendly web applications.' },
-      { id: 'typescript', name: 'TypeScript', description: 'Enhancing code quality and developer experience by adding static types to JavaScript.' },
-      { id: 'tailwind', name: 'Tailwind CSS', description: 'Rapidly building modern, responsive designs with a utility-first CSS framework.' },
+      { name: 'React', icon: Component },
+      { name: 'Next.js', icon: RectangleHorizontal },
+      { name: 'TypeScript', icon: CodeXml },
+      { name: 'Tailwind CSS', icon: Wind },
     ],
   },
   {
     category: '3D & INTERACTION',
     icon: Cuboid,
     skills: [
-      { id: 'threejs', name: 'Three.js', description: 'Creating complex 3D scenes and animations from scratch, with a deep understanding of its core concepts.' },
-      { id: 'r3f', name: 'React Three Fiber', description: 'Using a declarative, component-based approach to build performant 3D experiences in React.' },
-      { id: 'gsap', name: 'GSAP', description: 'Orchestrating high-performance, complex animations and interactive timelines.' },
-      { id: 'spline', name: 'Spline', description: 'Integrating and extending interactive 3D scenes built in Spline for rapid prototyping.' },
+      { name: 'Three.js', icon: Cuboid },
+      { name: 'React Three Fiber', icon: Box },
+      { name: 'GSAP', icon: Zap },
+      { name: 'Spline', icon: BoxSelect },
     ],
   },
   {
     category: 'BACKEND & LOGIC',
     icon: Server,
     skills: [
-      { id: 'firebase', name: 'Firebase', description: 'Utilizing Firebase for real-time databases, authentication, and serverless functions to build full-stack apps.' },
-      { id: 'rest', name: 'REST APIs', description: 'Designing, consuming, and integrating RESTful services for seamless data flow.' },
-      { id: 'auth', name: 'Authentication', description: 'Implementing secure authentication flows using tokens and third-party providers.' },
-      { id: 'state', name: 'State Management', description: 'Architecting scalable state solutions using hooks, context, and external libraries.' },
+      { name: 'Firebase', icon: Database },
+      { name: 'REST APIs', icon: Server },
+      { name: 'Authentication', icon: ShieldCheck },
+      { name: 'State Management', icon: Layers },
     ],
   },
   {
     category: 'TOOLS & WORKFLOW',
     icon: Wrench,
     skills: [
-      { id: 'git', name: 'Git & GitHub', description: 'Managing version control and collaborative development with industry-standard practices.' },
-      { id: 'figma', name: 'Figma', description: 'Translating complex design systems from Figma into pixel-perfect, responsive code.' },
-      { id: 'vscode', name: 'VS Code', description: 'Optimizing development workflow with a customized, efficient coding environment.' },
-      { id: 'perf', name: 'Performance', description: 'Auditing and optimizing web performance through code-splitting, lazy loading, and asset optimization.' },
+      { name: 'Git & GitHub', icon: GitFork },
+      { name: 'Figma', icon: PenTool },
+      { name: 'VS Code', icon: Code },
+      { name: 'Performance', icon: GaugeCircle },
     ],
   },
 ];
 
-// --- Reusable Skill Card Component ---
-const SkillCard = React.memo(({ skill, isDimmed, onMouseEnter, onMouseLeave }: {
-  skill: { id: string; name: string; description: string; };
-  isDimmed: boolean;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
-}) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const x = (e.clientX - left - width / 2) / 25;
-    const y = (e.clientY - top - height / 2) / 25;
-    card.style.setProperty('--rotate-x', `${-y}deg`);
-    card.style.setProperty('--rotate-y', `${x}deg`);
-  };
-
-  const handleMouseLeave = () => {
-    onMouseLeave();
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.setProperty('--rotate-x', '0deg');
-    card.style.setProperty('--rotate-y', '0deg');
-  };
+const SkillCard = ({ skill, index }: { skill: { name: string; icon: React.ElementType }; index: number }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
 
   return (
-    <AccordionItem value={skill.id} className="border-none">
-      <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        className={cn(
-          'skill-card-container group relative rounded-xl border border-white/10 p-4 transition-all duration-300 ease-out',
-          isDimmed ? 'opacity-30 blur-sm' : 'opacity-100 blur-0',
-          'hover:!opacity-100 hover:!blur-0'
-        )}
-      >
-        <div className="animated-border"></div>
-        <AccordionTrigger className="w-full text-left p-0 hover:no-underline">
-          <div className="flex w-full items-center justify-between">
-            <span className="font-medium text-foreground">{skill.name}</span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
-          </div>
-        </AccordionTrigger>
-        <AccordionContent className="pt-4 text-sm text-muted-foreground">
-          {skill.description}
-        </AccordionContent>
-      </div>
-    </AccordionItem>
+    <div
+      ref={ref}
+      className={cn(
+        'group relative flex h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-card/30 p-4 text-center backdrop-blur-sm transition-all duration-300 ease-out',
+        'hover:-translate-y-1.5 hover:scale-105 hover:shadow-lg hover:shadow-primary/20',
+        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      )}
+      style={{
+        transitionDelay: `${index * 50}ms`,
+      }}
+    >
+      <div 
+        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+            backgroundImage: 'linear-gradient(hsla(var(--primary), 0.1) 1px, transparent 1px), linear-gradient(to right, hsla(var(--primary), 0.1) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+            animation: 'flowing-grid 5s linear infinite',
+        }}
+      />
+      <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-colors duration-300 group-hover:border-primary/50"></div>
+      
+      <skill.icon className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
+      <p className="font-medium text-foreground transition-colors duration-300 group-hover:text-primary-foreground">
+        {skill.name}
+      </p>
+    </div>
   );
-});
-SkillCard.displayName = 'SkillCard';
+};
 
-// --- Skill Category Component ---
-const SkillCategory = ({ category, onSkillHover }: {
-  category: typeof skillsData[0];
-  onSkillHover: (skillId: string | null) => void;
-}) => {
+const SkillCategory = ({ category, categoryIndex }: { category: typeof skillsData[0]; categoryIndex: number }) => {
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.2,
@@ -127,62 +114,39 @@ const SkillCategory = ({ category, onSkillHover }: {
         'transition-all duration-700 ease-out',
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       )}
+      style={{ transitionDelay: `${categoryIndex * 150}ms` }}
     >
-      <div className="flex items-center gap-3 mb-4">
-        <category.icon className="w-5 h-5 text-primary" />
-        <h3 className="font-headline text-xl font-bold tracking-wider uppercase text-foreground">
+      <div className="mb-6 flex items-center justify-center gap-3 md:justify-start">
+        <category.icon className="h-6 w-6 text-primary" />
+        <h3 className="font-headline text-xl font-bold tracking-wider text-foreground">
           {category.category}
         </h3>
       </div>
-      <Accordion type="single" collapsible className="w-full space-y-4">
-        {category.skills.map((skill) => (
-          <SkillCard
-            key={skill.id}
-            skill={skill}
-            isDimmed={onSkillHover.toString().includes('hoveredSkill') && onSkillHover.toString().includes(skill.id) === false}
-            onMouseEnter={() => onSkillHover(skill.id)}
-            onMouseLeave={() => onSkillHover(null)}
-          />
+      <div className="grid grid-cols-2 gap-4">
+        {category.skills.map((skill, index) => (
+          <SkillCard key={skill.name} skill={skill} index={index} />
         ))}
-      </Accordion>
+      </div>
     </div>
   );
 };
 
-
-// --- Main Skills Section Component ---
 export const SkillsSection = () => {
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-
-  const categoriesInView = useMemo(() => skillsData.map((_, i) => ({
-      ref: React.createRef<HTMLDivElement>(),
-      inView: false
-  })), []);
-  
   return (
     <section id="skills" className="bg-background py-20 md:py-32 px-4">
       <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="font-headline text-4xl md:text-5xl font-bold">
+        <div className="mb-16 text-center">
+          <h2 className="font-headline text-4xl font-bold md:text-5xl">
             Technical <span className="text-primary">Arsenal</span>
           </h2>
-          <p className="text-foreground/70 mt-4 text-lg max-w-2xl mx-auto">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground/70">
             Engineering immersive and performant digital experiences from concept to deployment.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 md:gap-8">
           {skillsData.map((category, index) => (
-            <div
-              key={category.category}
-              style={{ transitionDelay: `${index * 100}ms` }}
-              className="w-full"
-            >
-              <SkillCategory 
-                category={category}
-                onSkillHover={setHoveredSkill}
-              />
-            </div>
+            <SkillCategory key={category.category} category={category} categoryIndex={index} />
           ))}
         </div>
       </div>
