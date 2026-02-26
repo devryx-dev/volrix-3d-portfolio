@@ -121,7 +121,7 @@ const PageContent = memo(() => {
           <ArrowDown className="h-4 w-4" />
         </button>
       </div>
-      <Squares>
+      <Squares borderColor="#1d0047">
         <AboutSection ref={aboutSectionRef} />
         <StatsSection activeTag={activeTag} setActiveTag={setActiveTag} />
         <GrowthTimelineSection activeTag={activeTag} highlightedPhaseId={highlightedPhaseId} />
