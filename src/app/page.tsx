@@ -477,7 +477,7 @@ const projects = [
     id: 'proj-3',
     phaseId: 'phase-2024',
     title: '3D-Prototype',
-    summary: 'A 3D prototype built with Spline, demonstrating interactive camera controls and animations within a web environment.',
+    summary: 'A 3D prototype built with peachweb, demonstrating interactive camera controls and animations within a web environment.',
     problem: 'Demonstrating complex 3D interactions and animations in a web environment.',
     approach: [
       'Utilized Spline for rapid 3D scene creation and animation.',
