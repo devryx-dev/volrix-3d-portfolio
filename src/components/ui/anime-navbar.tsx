@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
@@ -19,6 +19,28 @@ export function AnimeNavBar({
   className?: string;
 }) {
   const [activeItem, setActiveItem] = useState(defaultActive);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = items.map(item => document.querySelector(item.href)).filter(Boolean);
+      const scrollPosition = window.scrollY + window.innerHeight / 3;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i] as HTMLElement;
+        if (section && section.offsetTop <= scrollPosition) {
+          const correspondingItem = items.find(item => item.href === `#${section.id}`);
+          if (correspondingItem) {
+            setActiveItem(correspondingItem.name);
+          }
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); 
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [items]);
 
   return (
     <nav

@@ -528,7 +528,7 @@ const projects = [
 const FeaturedProjectsSection = ({ setHighlightedPhaseId }: { setHighlightedPhaseId: (id: string | null) => void }) => {
   
   return (
-    <section className="bg-transparent py-20 md:py-32 px-4">
+    <section id="projects" className="bg-transparent py-20 md:py-32 px-4">
       <div className="container mx-auto">
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-center mb-16">
           Featured <span className="text-primary">Creations</span>
