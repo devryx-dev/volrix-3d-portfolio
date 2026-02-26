@@ -71,16 +71,38 @@ const SkillCard = ({ skill, index }: { skill: { name: string; icon: React.Elemen
     threshold: 0.1,
   });
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { currentTarget: target } = e;
+    const rect = target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const width = rect.width;
+    const height = rect.height;
+
+    const rotateX = (y - height / 2) / (height / 2) * -10;
+    const rotateY = (x - width / 2) / (width / 2) * 10;
+
+    target.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+  };
+
   return (
     <div
       ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className={cn(
         'group relative flex h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-card/30 p-4 text-center backdrop-blur-sm transition-all duration-300 ease-out',
-        'hover:-translate-y-1.5 hover:scale-105 hover:shadow-lg hover:shadow-primary/20',
+        'hover:shadow-lg hover:shadow-primary/20',
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       )}
       style={{
         transitionDelay: `${index * 50}ms`,
+        transformStyle: 'preserve-3d',
       }}
     >
       <div 
@@ -93,8 +115,10 @@ const SkillCard = ({ skill, index }: { skill: { name: string; icon: React.Elemen
       />
       <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-colors duration-300 group-hover:border-primary/50"></div>
       
-      <skill.icon className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
-      <p className="font-medium text-foreground transition-colors duration-300 group-hover:text-primary-foreground">
+      <div style={{ transform: 'translateZ(20px)' }}>
+        <skill.icon className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
+      </div>
+      <p className="font-medium text-foreground transition-colors duration-300 group-hover:text-primary-foreground" style={{ transform: 'translateZ(30px)' }}>
         {skill.name}
       </p>
     </div>
