@@ -11,7 +11,6 @@ export function AnimeNavBar({
 }: {
   items: {
     name: string;
-    url: string;
     href: string;
     icon: React.ComponentType<{ className?: string }>;
   }[];
@@ -25,15 +24,24 @@ export function AnimeNavBar({
       const sections = items.map(item => document.querySelector(item.href)).filter(Boolean);
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i] as HTMLElement;
-        if (section && section.offsetTop <= scrollPosition) {
+      let currentSection = '';
+      for (const section of sections) {
+        if (section && (section as HTMLElement).offsetTop <= scrollPosition) {
           const correspondingItem = items.find(item => item.href === `#${section.id}`);
-          if (correspondingItem) {
-            setActiveItem(correspondingItem.name);
+          if(correspondingItem) {
+            currentSection = correspondingItem.name;
           }
-          break;
         }
+      }
+      
+      if(currentSection) {
+        setActiveItem(currentSection);
+      } else {
+         // If no section is in view (e.g., at the very top or bottom), default to the first item
+         const firstItem = items[0];
+         if(window.scrollY < window.innerHeight / 3) {
+            setActiveItem(firstItem.name);
+         }
       }
     };
 
@@ -41,6 +49,19 @@ export function AnimeNavBar({
     handleScroll(); 
     return () => window.removeEventListener('scroll', handleScroll);
   }, [items]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+        
+        const correspondingItem = items.find(item => item.href === href);
+        if (correspondingItem) {
+            setActiveItem(correspondingItem.name);
+        }
+    }
+  };
 
   return (
     <nav
@@ -59,7 +80,7 @@ export function AnimeNavBar({
               ? 'text-primary-foreground'
               : 'text-foreground/60 hover:text-foreground'
           )}
-          onClick={() => setActiveItem(item.name)}
+          onClick={(e) => handleLinkClick(e, item.href)}
         >
           <div className="relative z-10 flex items-center gap-2">
             <item.icon className="w-4 h-4" />

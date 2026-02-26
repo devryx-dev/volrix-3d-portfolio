@@ -5,7 +5,7 @@ import React,
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { AnimeNavBarDemo } from '@/components/blocks/anime-navbar-demo';
-import { ArrowDown, Code, Brush, Layers, Instagram, Github, ExternalLink, BrainCircuit, Rocket, GitFork, BotMessageSquare, CodeXml, Award } from 'lucide-react';
+import { ArrowDown, Code, Brush, Layers, BrainCircuit, Rocket, GitFork, BotMessageSquare, CodeXml, Award } from 'lucide-react';
 import CurvedLoop from '@/components/ui/curved-loop';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +23,7 @@ import { SkillsSection } from '@/components/blocks/skills-section';
 import { ResumeSection } from '@/components/blocks/ResumeSection';
 import { ContactSection } from '@/components/blocks/ContactSection';
 import { Squares } from '@/components/blocks/squares';
+import { FooterSection } from '@/components/blocks/FooterSection';
 
 const InteractiveRobotSpline = dynamic(() => import('@/components/blocks/interactive-3d-robot').then(mod => mod.InteractiveRobotSpline), {
   ssr: false,
@@ -129,6 +130,7 @@ const PageContent = memo(() => {
         <SkillsSection />
         <ResumeSection />
         <ContactSection />
+        <FooterSection />
       </Squares>
     </>
   );
