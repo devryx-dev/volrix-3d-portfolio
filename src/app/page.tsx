@@ -21,7 +21,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ThreeDCard } from '@/components/ui/three-d-card';
 import { SkillsSection } from '@/components/blocks/skills-section';
 import { ResumeSection } from '@/components/blocks/ResumeSection';
-import { CaseStudySection } from '@/components/blocks/CaseStudySection';
 
 const InteractiveRobotSpline = dynamic(() => import('@/components/blocks/interactive-3d-robot').then(mod => mod.InteractiveRobotSpline), {
   ssr: false,
@@ -126,7 +125,6 @@ const PageContent = memo(() => {
       <FeaturedProjectsSection setHighlightedPhaseId={setHighlightedPhaseId} />
       <SkillsSection />
       <ResumeSection />
-      <CaseStudySection />
     </>
   );
 });
